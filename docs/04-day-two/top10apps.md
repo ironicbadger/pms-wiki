@@ -119,7 +119,7 @@ Traefik is still powerful, especially when you want Docker provider integration 
 **Similar or related projects:**
 
 * [Traefik](https://traefik.io/traefik/)
-* [nginx](https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/)
+* [nginx](https://nginx.org/en/docs/beginners_guide.html#proxy)
 * [PMS reverse proxy comparison](../04-day-two/remote-access/index.md)
 
 ## 8. Forgejo
