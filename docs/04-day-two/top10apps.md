@@ -61,7 +61,7 @@ Immich recently [joined FUTO](https://immich.app/blog/2024/immich-core-team-goes
 
 ![paperless-ngx-logo](../images/logos/paperless-ngx-logo.svg){: align=right width=160 }
 
-[Paperless-ngx](https://docs.paperless-ngx.com/) is a document management system that turns piles of PDFs, scans, receipts, manuals and letters into a searchable archive.
+[Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) is a document management system that turns piles of PDFs, scans, receipts, manuals and letters into a searchable archive.
 
 This is one of those apps that feels boring until it quietly becomes essential. Feed it documents from a scanner, email, mobile app or watched folder and it will OCR, tag, classify and store them. The payoff is being able to find that one warranty, tax letter or medical bill in seconds instead of digging through a drawer.
 
@@ -119,7 +119,7 @@ Traefik is still powerful, especially when you want Docker provider integration 
 **Similar or related projects:**
 
 * [Traefik](https://traefik.io/traefik/)
-* [nginx](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
+* [nginx](https://nginx.org/en/docs/beginners_guide.html#proxy)
 * [PMS reverse proxy comparison](../04-day-two/remote-access/index.md)
 
 ## 8. Forgejo

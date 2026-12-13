@@ -70,7 +70,7 @@ Perhaps one day PMS will switch out to BTRFS but that day is a ways off yet - ZF
 !!! info
     I originally wrote a [LinuxServer.io blog article on getting started with ZFS on Linux](https://blog.linuxserver.io/2019/05/14/getting-started-with-zfs-on-linux/).
 
-This article assumes you are using Ubuntu. We'll be creating a mirrored pair of drives for use with ZFS here. For reasons why you should use mirrors see [Jim's](https://jrs-s.net/2015/02/06/zfs-you-should-use-mirror-vdevs-not-raidz/) blog.
+This article assumes you are using Ubuntu. We'll be creating a mirrored pair of drives for use with ZFS here. For a comparison of mirror and RAIDZ layouts, see [Jim Salter's ZFS benchmarks](https://arstechnica.com/gadgets/2020/05/zfs-versus-raid-eight-ironwolf-disks-two-filesystems-one-winner/).
 
 * Begin by installing the userspace tools for ZFS:
 
@@ -147,7 +147,7 @@ $ zfs create -o mountpoint=/mnt/point tank/dataset/to/mount
 
 ## Tuning ashift
 
-Jim Salter's blog at jrs-s.net[^7] has a number of excellent posts about ZFS including some about tuning in addition to his Ars Technica article [^8].
+The OpenZFS tuning guide explains how `ashift` works[^7]. Jim Salter's ZFS overview provides more background on storage and performance[^8].
 
 You must make sure you set `ashift` correctly. Disks often lie about their sector size and if you ignore this setting it can drastically degrade performance. Most large drives have 4k sectors so an `ashift=12` is usually fine. Some Samsung SSD have 8k sectors where `ashift=13` would be required.
 
@@ -192,5 +192,5 @@ One of the most compelling reasons to use ZFS is replication. We get more into t
 [^4]: [DKMS - Arch Wiki](https://wiki.archlinux.org/index.php/Dynamic_Kernel_Module_Support)
 [^5]: [Linus Torvalds ZFS Mailing List Rant](https://www.realworldtech.com/forum/?threadid=189711&curpostid=189841)
 [^6]: [Changes/BtrfsByDefault](https://fedoraproject.org/wiki/Changes/BtrfsByDefault)
-[^7]: [Jim Salter's Blog - ZFS category](https://jrs-s.net/category/open-source/zfs/)
+[^7]: [Alignment Shift (ashift) - OpenZFS documentation](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Workload%20Tuning.html#alignment-shift-ashift)
 [^8]: [ZFS 101 - Ars Technica](https://arstechnica.com/information-technology/2020/05/zfs-101-understanding-zfs-storage-and-performance/)
