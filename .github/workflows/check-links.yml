@@ -109,7 +109,7 @@ jobs:
                 continue;
               }
 
-              const errorMatch = line.match(/^\* \[([^\]]+)\] <([^>]+)> \| (.+)$/);
+              const errorMatch = line.match(/^\* \[([^\]]+)\] <([^>]+)>(?: \(at \d+:\d+\))? \| (.+)$/);
               if (inErrorSection && errorMatch) {
                 brokenLinks.push({
                   file: currentFile,
