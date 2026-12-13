@@ -167,7 +167,7 @@ When I was shopping for a case, I chose the Phantom 240 for the maximum amount o
 - **PSU Form Factor:** ATX
 - **Number of 3.5" Drive Bays:** 12
 - **Dimensions:** 18.5" x 16.92" x 8.07"
-- **Pricing:** Approximately $60 USD on [Newegg](https://www.newegg.com/p/2AM-02CE-000H9) / [eBay](https://www.ebay.com/sch/i.html?_&_nkw=Classico+Storage+Case)
+- **Pricing:** Approximately $60 USD at the time of review. Check [eBay](https://www.ebay.com/sch/i.html?_&_nkw=Classico+Storage+Case) for listings.
 
 This case, originally designed for Chia mining, proves to be an excellent option for storage and home server enthusiasts. Notably, it offers remarkable support for a substantial number of 3.5" HDDs, all at an affordable price point.
 
@@ -199,7 +199,7 @@ The Silverstone DS380B is available from the usual suspects and pops up on the s
 - Dimensions - 14 x 8.24 x 11.25" / 356 x 210 x 286 mm
 - Pricing:
     - Average used sale price on [eBay](https://www.ebay.com/sch/i.html?_from=R40&_trksid=p4432023.m570.l1313&_nkw=silverstone+DS380&_sacat=0) $180
-    - Typical new price on [Amazon](https://www.amazon.com/SilverStone-Technology-Mini-ITX-Computer-DS380B/dp/B00IAELTAI) or [Newegg](https://www.newegg.com/p/N82E16811163255) $215
+    - Typical new price at the time of review was $215. Check [Amazon](https://www.amazon.com/SilverStone-Technology-Mini-ITX-Computer-DS380B/dp/B00IAELTAI) for availability.
 
 The DS380 offers a large number of easily interchangeable drives and a hot-swap backplane. This makes it compatible with a cold backup strategy or easy site-to-site transfer. Just ensure that you include a hot-swap-capable HBA in your build.
 
@@ -231,4 +231,4 @@ The Supermicro CSE-74x series chassis have been around for at least the last 15 
 
 Supermicro has been of some renown in the homelab space for many years, though often this is for their 24-48 bay shelves which commonly require modification in order to bring noise levels down to acceptable levels. In addition, many may mistakenly feel their only option for purchasing SMC's chassis are on the used market, however there are actually a number of suitable vendors. As one can tell from the pricing, there's potentially limited savings from buying at least this specific model used. SMC's [chassis model decoder](https://www.supermicro.com/products/Product_Naming_Convention/Naming_CSE.cfm) can help explain the naming scheme.
 
-As alluded to above, these chassis are extremely long-lived, infinitely customizable (with drop-in components from the manufacturer), and should typically be considered an investment. They can be used in either a tower or rackmounted configuration, and with SMC's '[Mobile Rack](https://www.supermicro.com/en/products/chassis?pro=filter%3Dfeature%26feature%3DMobile%20Rack)' units (also [easily available](https://www.shopblt.com/search/order_id=150936720&s_lastpos=0&t_all=1&s_all=%22MOBILE+RACK%22&s_mfg=SUPMIC&s_cat=&s_costcomp=&s_cost=&s_max=100)), take advantage of the 5.25" bays for up to 5 additional 3.5" drive bays (total of 13), or 12 x 2.5" bays. A more extensive detailing of my work with this specific chassis can be found on the [UnRAID forums](https://forums.unraid.net/topic/113032-the-next-generation-m12swa-threadripper-pro/).
+As alluded to above, these chassis are extremely long-lived, infinitely customizable (with drop-in components from the manufacturer), and should typically be considered an investment. They can be used in either a tower or rackmounted configuration, and with SMC's '[Mobile Rack](https://www.supermicro.com/en/products/chassis?pro=filter%3Dfeature%26feature%3DMobile%20Rack)' units, take advantage of the 5.25" bays for up to 5 additional 3.5" drive bays (total of 13), or 12 x 2.5" bays. A more extensive detailing of my work with this specific chassis can be found on the [UnRAID forums](https://forums.unraid.net/topic/113032-the-next-generation-m12swa-threadripper-pro/).
