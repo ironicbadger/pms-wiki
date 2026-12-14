@@ -6,7 +6,7 @@ description: Build your own Linux media server with open-source software. Start 
 
 ![Perfect Media Server](images/assets/logo.png){ .pms-logo width="420" }
 
-Perfect Media Server (PMS) is my guide to building a Linux server for your media, files and self-hosted apps. Start with [my example build](01-overview/alexs-example-builds.md) or jump straight to the [Proxmox walkthrough](03-installation/manual-install-proxmox.md).
+Perfect Media Server (PMS) is my guide to building a Linux server for your media, files and self-hosted apps. The setup is modular, so you can pick the parts that suit your hardware. Start with [my example build](01-overview/alexs-example-builds.md) or jump straight to the [Proxmox walkthrough](03-installation/manual-install-proxmox.md).
 
 <div class="grid cards" markdown>
 
@@ -58,9 +58,11 @@ Perfect Media Server (PMS) is my guide to building a Linux server for your media
     - [Perfect Media Server (2019 Edition) - Boring is reliable + adding ZFS](https://www.linuxserver.io/blog/2019-07-16-perfect-media-server-2019)
     - [Perfect Media Server (2020 Edition) - Launching perfectmediaserver.com](https://blog.ktz.me/the-perfect-media-server-2020-edition/)
 
-## What is PMS? And what is this site for?
+<span id="what-is-pms-and-what-is-this-site-for"></span>
 
-PMS is a set of principles you can adapt to your own hardware and needs. I explain what’s worked for me over the years and why I chose it, so you can decide which parts belong in your own build.
+## About the author { #author }
+
+I'm [Alex Kretzschmar](https://github.com/ironicbadger), also known as IronicBadger. I've been writing about my home media server since 2016. You can follow the changes in [my example builds](01-overview/alexs-example-builds.md) or see how [the community tested Intel Quick Sync](06-hardware/intel-quicksync.md).
 
 !!! help "How to get help"
     Join the [Self-Hosted podcast Discord server](https://discord.gg/Z5NfMB5jU8). You'll find me there as `@alexktz`.

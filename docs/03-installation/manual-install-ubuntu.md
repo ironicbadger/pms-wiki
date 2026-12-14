@@ -4,7 +4,7 @@ description: Archived Ubuntu walkthrough covering installation media, drive setu
 
 # Bare Metal Manual Install
 
-This section walks you through a totally manual installation of a Perfect Media Server.
+This archived guide installs Ubuntu directly on a server, then sets up storage, network shares and Docker.
 
 By the time you've worked through this section, you should have installed your OS, configured your drives and network file sharing. It assumes very little prior knowledge. As is the norm with this site, if you find a mistake please let me know via a GitHub issue or PR.
 

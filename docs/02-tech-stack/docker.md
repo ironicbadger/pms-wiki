@@ -4,9 +4,9 @@ description: Run your first Docker container with nginx and see how port mapping
 
 # Docker
 
-Back in 2016 when I wrote the [original](https://www.linuxserver.io/blog/2016-02-02-the-perfect-media-server-2016) PMS article docker was fairly new. Fast forward 8(!) years and containerisation has cemented itself as a major force in the industry.
+Docker runs applications in containers. On my media server, I keep media and configuration files outside the container so I can replace it during an upgrade without losing those files.
 
-For those looking to build a media server, containers offer a uniquely brilliant way to run applications. They divorce the running application from its data whilst making managing their persistent data and configuration simple.
+In the example below, you'll run nginx and map a port on the host to the web server inside the container.
 
 ![Docker](../images/logos/docker-light.svg#only-light){ width="450" }
 ![Docker](../images/logos/docker-dark.svg#only-dark){ width="450" }

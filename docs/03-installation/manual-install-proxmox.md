@@ -4,9 +4,9 @@ description: Install Proxmox VE and configure disks, mergerfs, SnapRAID, Samba s
 
 # Manual PMS install on Proxmox
 
-This step-by-step guide walks you through a manual setup of a Perfect Media Server on Proxmox. It was written at the start of 2025 and tested against Proxmox v8.3.2, and updated in June 2026 against Proxmox v9.2.3.
+This guide installs Proxmox VE directly on your server. You'll pool drives with mergerfs, configure SnapRAID parity, share files with Samba and run applications with Docker.
 
-By the end of this section, you will have a functioning system. Proxmox will be the base OS, we'll cover the basics of partitioning drives and configuring them to use mergerfs, as well as some other useful stuff like how to setup shares with samba etc.
+I first tested these steps on Proxmox VE 8.3.2 in early 2025 and updated them for 9.2.3 in June 2026.
 
 <div class="video-embed">
   <iframe loading="lazy" src="https://www.youtube.com/embed/5xLopzndVfU" title="Perfect Media Server Part 3 | How to build a self-hosted media server" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

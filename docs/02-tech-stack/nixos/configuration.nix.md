@@ -4,6 +4,8 @@ description: Inspect an example configuration.nix file for a NixOS media server,
 
 # An Example `configuration.nix` file for PMS
 
+This example shows how the settings in the [NixOS guide](../nixos.md) fit together in `/etc/nixos/configuration.nix`. Use your own hardware configuration and disk identifiers when adapting it.
+
 ``` nix
 [root@testnix:~]# cat /etc/nixos/configuration.nix
 # Edit this configuration file to define what should be installed on

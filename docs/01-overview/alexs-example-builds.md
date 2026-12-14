@@ -4,7 +4,7 @@ description: See how Alex’s home media server evolved from 2022 to 2024, with 
 
 # Alex's PMS Stack
 
-Here's a high level overview snapshot of my PMS implementation as it stands right now.
+My media server ran on an Intel Core i5-8500 for years. In May 2024 I upgraded to an i5-13600K and tried NixOS in place of Proxmox. Use the dated tabs below to compare the hardware, storage and apps in each build.
 
 !!! info
     Access the living and breathing repository I use to configure all my infrastructure on GitHub at [ironicbadger/infra](https://github.com/ironicbadger/infra).

@@ -4,9 +4,9 @@ description: Define a self-hosted LibreSpeed container in a Compose YAML file an
 
 # Docker Compose
 
-[docker compose](https://docs.docker.com/compose/) touts itself as a tool for managing and deploying multi-container applications. However, it excels at managing the application containers most of us will run on our PMS systems. Declaratively define the image, container name, volumes, ports, and so on that a container needs to run in a YAML file in a self-documenting system that saves you from that "how did I do this 6 months ago again?" question we've all faced at one time or another.
+[Docker Compose](https://docs.docker.com/compose/) lets you describe an application’s containers, ports and storage in a YAML file. Running `docker compose up -d` starts the services in the background. Six months later, that file tells you exactly how you set them up.
 
-Compose is now part of the core docker package and as v2 (which was released in 2022) the `docker-compose` (note the hyphen) syntax was deprecated. All commands are now available via `docker compose` instead with no extra installations or configurations required.
+The examples use `docker compose`. Older guides may show the standalone `docker-compose` command.
 
 Familiarise yourself with the [compose docs](https://docs.docker.com/compose/) as it is a very valuable tool on the belt of any self-hoster. I use it daily and it completely removes the need for any kind of container UI layer like portainer. Manage your config files via git (being careful not to commit any secrets) and you'll have a system that lasts for years. See [this video](https://www.youtube.com/watch?v=CUh8FDLbj8M) I made on how I manage my compose files using Ansible if you're curious.
 

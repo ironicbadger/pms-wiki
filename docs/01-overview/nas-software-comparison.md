@@ -4,7 +4,7 @@ description: Compare Proxmox, Unraid, TrueNAS and OpenMediaVault from the perspe
 
 # NAS Software Comparison
 
-This page serves as an opinionated comparison between the main players in the Home NAS space.
+I use Proxmox to manage virtual machines and containers alongside my storage. If you want a dedicated NAS interface, compare that setup with Unraid, TrueNAS and OpenMediaVault below.
 
 ## Proxmox
 

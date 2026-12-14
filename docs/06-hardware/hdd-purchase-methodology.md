@@ -7,7 +7,7 @@ description: Plan hard drive purchases for a NAS, spread risk across batches and
 !!! info
     This is a snippet from the [2019 edition](https://www.linuxserver.io/blog/2019-07-16-perfect-media-server-2019) of Perfect Media Server.
 
-It is a fact of life that some mechanical hard drives are created more equal than others. The manufacturing tolerances involved are microscopic and transportation is a high risk time for any drive. For these reasons I try to follow some rules when purchasing drive(s).
+When buying several hard drives for a NAS, I spread purchases across retailers and dates. That reduces the chance of filling the server with drives from a single manufacturing batch.
 
 <p align="center">
 <figure markdown>

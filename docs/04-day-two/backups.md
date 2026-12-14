@@ -4,24 +4,16 @@ description: Plan a 3-2-1 backup strategy for your home server and decide what t
 
 # Backups
 
-When it comes to data, it is often said that one is none, and two is one. However, according to the [3-2-1 strategy](https://www.veeam.com/blog/321-backup-rule.html), three is one.
+The [3-2-1 backup strategy](https://www.veeam.com/blog/321-backup-rule.html) means keeping three copies of your data on two types of storage, with one copy off site. Count the original as one copy. A mirrored pair of disks still counts as a single copy.
 
 ## Implementation
 
-The 3-2-1 backup strategy breaks down to these requirements:
+In this example the original files live on a ZFS mirror. If one disk fails, the other can keep the server running. If you accidentally delete a file, the deletion affects both disks.
 
-- 3 copies of data
-- 2 different mediums
-- 1 offsite copy
+!!! warning "A mirror protects uptime"
+    Keep an independent backup you can restore from. An off-site copy also protects you if a fire or flood destroys the server and the local backup.
 
-3 copies may seem excessive, but it provides excellent redundancy against adverse situations. Let's take a look at an example of an effective implementation of this strategy.
-
-The first copy is stored on a ZFS mirror, similar in concept to RAID 1. This keeps complete copies of the data on both drives in a mirrored fashion. While data is redundantly copied between to the two drives protecting from one single drive failure, if both drives were to fail at the same time the data is irrevocably lost. Therefore, it is necessary to have additional copies of the data to protect against other potential risks such as electrical damage, natural disasters, fires, and floods.
-
-!!! warning
-    RAID of any form is NOT a backup! Only multiple physical copies following the 3-2-1 rule are a true backup. RAID is often incorrectly conflated with being a backup however it is designed to increase uptime not prevent data loss in and of itself.
-
-To mitigate these risks, it is considered good practice to store your most critical data offsite. Many options exist in this space such as [zfs.rent](https://zfs.rent), [backblaze](https://backblaze.com), [AWS Glacier](https://aws.amazon.com/s3/storage-classes/glacier/), and so on - do your research and pick which has a good privacy policy, encrypts your data and is affordable (watch out for those retrieval fees!).
+Off-site storage options include [zfs.rent](https://zfs.rent), [backblaze](https://backblaze.com), [AWS Glacier](https://aws.amazon.com/s3/storage-classes/glacier/), and so on - do your research and pick which has a good privacy policy, encrypts your data and is affordable (watch out for those retrieval fees!).
 
 While many people use subscription-based services such as Google Drive or DropBox, the author has chosen to use backblaze.com due to its low cost. The author currently has approximately 250GB of data stored in Backblaze's B2 buckets at a cost of $0.005 GB/month, or approximately $1.25 per month. In the event that the worst were to happen and the author's disks were destroyed, it would cost approximately $2.50 to recover all of their most crucial files.
 

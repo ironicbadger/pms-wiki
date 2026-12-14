@@ -4,7 +4,7 @@ description: Combine ZFS and other filesystems under one mergerfs mount and choo
 
 # Combine ZFS with other filesystems using mergerfs
 
-The purpose of this post is to expand upon a concept I first introduced during the [Perfect Media Server - 2019 Edition](https://www.linuxserver.io/blog/2019-07-16-perfect-media-server-2019). We'll cover why you might want to consider this approach in first place, how to layout your disks and discuss how this will provide you the ultimate flexibility if you don't want to fully commit to ZFS.
+mergerfs can present a mounted ZFS dataset and directories on other filesystems as one pool. The file creation policy determines where new files land. Only files stored on ZFS benefit from its snapshots. I first covered this setup in the [2019 edition of Perfect Media Server](https://www.linuxserver.io/blog/2019-07-16-perfect-media-server-2019).
 
 !!! info
     This post was originally published at [blog.ktz.me](https://blog.ktz.me/combining-zfs-with-other-filesystems-using-mergerfs/).

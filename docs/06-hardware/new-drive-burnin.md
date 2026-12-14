@@ -2,7 +2,9 @@
 description: See how to test a new hard drive before adding it to your NAS, with a walkthrough of Alex’s drive burn-in process.
 ---
 
-That new hard drive. Should you trust it? Maybe.
+# How I test a new hard drive
+
+Before adding a new disk to my NAS, I run SMART tests before and after a full read and write test with `badblocks`. **The write test below erases the entire disk.** Only run it on an empty drive after checking the device name.
 
 !!! info
     The text of this article was originally published on [https://www.linuxserver.io/blog/2018-10-29-new-hard-drive-rituals](https://www.linuxserver.io/blog/2018-10-29-new-hard-drive-rituals).

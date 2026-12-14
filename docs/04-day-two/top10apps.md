@@ -4,7 +4,7 @@ description: Explore Alex’s favourite self-hosted apps for streaming media, sh
 
 # My Top 10 Self-Hosted apps
 
-Once you have a server running 24/7 in your life, you'll quickly start wondering if there is more you can do with it. Replace video streaming services, or Google Drive, or host your own Home Automation system. Here's a list of some of my favorite self-hosted app picks.
+I use my home server for more than streaming. Start with Jellyfin or Plex for your media library, Nextcloud for file sharing and Home Assistant for home automation. Here are my favourite apps and what I use them for.
 
 The [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) list details [Free](https://en.wikipedia.org/wiki/Free_software) Software network services and web applications which can be hosted locally. There is also a [Non-Free](https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/non-free.md) page.
 

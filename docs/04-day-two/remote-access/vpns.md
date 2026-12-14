@@ -4,9 +4,7 @@ description: Compare WireGuard, Tailscale and OpenVPN for remote access to a hom
 
 # VPNs
 
-VPNs are common place these days. Many folks use them to pretend to be in a country they are not to avoid geoblocks with streaming services or to connect to their place of work. They can also be used to hide your immediate identity online so are often used to sail the seven seas and should _definitely_ be used on any kind of public wifi.
-
-We can use VPNs for more than this though. By using a VPN to secure the traffic passing in and out of our firewall we largely avoid the need to open ports in our firewall which we already established is bad security practice unless absolutely neccessary.
+A VPN lets you reach your home server over an encrypted connection while you’re away. For example, you can use your phone to access a private media library without exposing the media app itself to the public internet.
 
 ## WireGuard VPN
 

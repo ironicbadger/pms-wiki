@@ -4,22 +4,9 @@
   {{ super() }}
   <meta property="og:site_name" content="{{ config.site_name | e }}">
   {% if page and page.file.src_uri == "index.md" %}
-    <script type="application/ld+json">
-      {{ {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": config.site_name,
-        "url": page.canonical_url
-      } | tojson }}
-    </script>
+    <meta name="msvalidate.01" content="D604E9D7B544A50EA2D19FC10913646D">
   {% endif %}
-{% endblock %}
-
-{% block announce %}
-  <a href="{{ 'jellyfinjune/' | url }}">
-    <span class="twemoji">
-      {% include ".icons/fontawesome/brands/youtube.svg" %}
-    </span>
-    <strong>#JellyfinJune playlist and episode notes</strong>
-  </a>
+  {% if structured_data %}
+    <script type="application/ld+json">{{ structured_data | tojson }}</script>
+  {% endif %}
 {% endblock %}

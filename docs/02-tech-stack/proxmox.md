@@ -4,7 +4,7 @@ description: Explore Proxmox Virtual Environment, its web interface and how it m
 
 # Proxmox
 
-Is Proxmox right for you? See _[which distro should I pick?](../03-installation/index.md#which-distro-should-i-pick)_.
+Proxmox VE lets you manage virtual machines, Linux containers and storage from a browser. It’s [my recommendation for a new media server](../03-installation/index.md#which-distro-should-i-pick) if you want to run several systems on one machine.
 
 ![Proxmox](../images/logos/proxmox-light.svg#only-light){ width="510" }
 ![Proxmox](../images/logos/proxmox-dark.svg#only-dark){ width="510" }

@@ -4,7 +4,7 @@ description: Configure Traefik with Docker labels, Cloudflare DNS and Let’s En
 
 # Automatic TLS 101 for Docker in 2021 - Using Traefik, Cloudflare, Let’s Encrypt and Namecheap
 
-In this article we will be discussing reverse proxies, how they will enable you to securely expose webapps running on your LAN to the outside world, and how to automate issuing TLS (the artist formerly known as SSL) certificates using Let's Encrypt, Traefik, Cloudflare and Namecheap.
+Traefik can route requests to Docker containers using labels and renew HTTPS certificates automatically. This walkthrough uses an nginx container, Cloudflare DNS and Let’s Encrypt to show how the pieces fit together.
 
 !!!info
     This guide was written for Traefik v2 (last modified date at the bottom of the page).

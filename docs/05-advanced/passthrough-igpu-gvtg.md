@@ -1,15 +1,13 @@
 ---
-description: Follow an Intel GVT-g setup on Proxmox to share integrated graphics with a VM for Plex transcoding and Blue Iris video decoding.
+description: See how I shared Intel graphics with a Proxmox VM for Plex transcoding and why I stopped using GVT-g.
 ---
 
 # Passthrough Intel iGPU with GVT-g to a VM and use Quick Sync with Plex in docker on Proxmox
 
-PCIe passthrough is a technology that permits Virtual Machines direct access to the underlying hardware of a system. Want to play video games in a VM? Passthrough the GPU. Want to run OPNsense in a VM? Passthrough a dedicated NIC card.
+Intel GVT-g let me share an integrated GPU between Proxmox and a virtual machine running Plex. The goal was to use [Intel Quick Sync](../06-hardware/intel-quicksync.md) for hardware transcoding inside the VM.
 
 !!! info
     This post was originally published at [blog.ktz.me](https://blog.ktz.me/passthrough-intel-igpu-with-gvt-g-to-a-vm-and-use-it-with-plex/).
-
-What if you want to run Plex in a VM and take advantage of hardware accelerated decoding? Specifically to use the Intel [Quick Sync](https://en.wikipedia.org/wiki/Intel_Quick_Sync_Video) functionality built-in to most modern Intel CPU graphics units. It's actually very easy with Proxmox, here's how to do it.
 
 !!! danger
     Since publication I have abandoned this method due to instability and poor performance. See my reasoning in [this blog post](https://blog.ktz.me/why-i-stopped-using-intel-gvt-g-on-proxmox/).

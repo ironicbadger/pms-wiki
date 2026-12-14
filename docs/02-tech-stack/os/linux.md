@@ -6,7 +6,7 @@ description: Learn what the Linux kernel and distributions do, then explore the 
 
 ![Tux, the Linux mascot](../../images/logos/tux.png){ align=right width="104" }
 
-Ah, [Linux](https://linux.org). This game changing, pioneering, free and open source software is the foundation upon which everything that PMS is, is built.
+[Linux](https://linux.org) is the kernel at the heart of every server build in this guide. It manages the hardware that your storage, networking and containers rely on.
 
 The project was founded in 1991 as a personal project by Linus Torvalds (hence the name Linux). Linux powers many of the worlds computers, is the basis of the Android kernel and is perhaps the ultimate unsung hero of modern computing times. Here is a full [history of Linux](https://en.wikipedia.org/wiki/History_of_Linux) if you're curious.
 

@@ -1,4 +1,5 @@
 ---
+author: Perfect Media Server community
 description: Compare home server cases by drive capacity, size and real-world build experience, from compact Mini-ITX towers to rackmount systems.
 ---
 
@@ -6,7 +7,7 @@ description: Compare home server cases by drive capacity, size and real-world bu
 
 # Cases
 
-The perfect case doesn't exist. But here are some options that might do the trick (there are affiliate links to some of them) in your next server build.
+Start with the number of drives you expect to fit, then check motherboard size, cooling and room for expansion. The reviews below cover compact builds through to rackmount servers. Some product links are affiliate links.
 
 !!! success "Contribute your mini case review!"
     Help us make this page into the best case review page for media server enthusiasts around.

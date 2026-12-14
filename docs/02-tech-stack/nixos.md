@@ -7,13 +7,9 @@ description: Explore a declarative NixOS media server configuration with example
 ![NixOS](../images/logos/nixos-light.svg#only-light){ width="540" }
 ![NixOS](../images/logos/nixos-dark.svg#only-dark){ width="540" }
 
-NixOS is quite different from almost any other Linux distribution you've ever used. It is a Linux distribution built on top of the Nix[^1] package manager which uses a _declarative model_ for package and configuration management[^2].
+NixOS is a Linux distribution that uses the Nix[^1] package manager to configure the system declaratively[^2]. You describe the users, packages and services you want in `configuration.nix`. NixOS then builds that system from the file.
 
-This is a fancy way of saying "I declare I want my system to look like this" via a `configuration.nix` file and having the Nix tooling go and figure out how to turn that config file into a functional system. We'll get more into more of a discussion about Flakes[^4] shortly but first, let's explore what attracted me to NixOS in the first place, simplicity.
-
-What if I told you that you could configure your entire system in one single file? What if that file could configure installed packages, file shares, users, networking and allow the same sort of modularity that tools like Ansible do but at a fraction of the cognitive investment?
-
-That is the promise of NixOS.
+I’ll start with a single server and show how I use flakes[^4] to manage several machines later in the guide.
 
 ## Take the blue pill
 

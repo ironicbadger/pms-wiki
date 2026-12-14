@@ -4,7 +4,9 @@ description: Explore a complete example of a NixOS media server configured with 
 
 # NixOS Easy Mode - No Flakes
 
-??? note "An example `/etc/nixos/configuration.nix` file - click to expand"
+You can configure a NixOS media server in `/etc/nixos/configuration.nix` without using flakes. Expand the file below to see the complete example or read the [walkthrough of its main sections](../02-tech-stack/nixos.md).
+
+??? note "Example `/etc/nixos/configuration.nix` file"
 
     ``` nix
     [root@testnix:~]# cat /etc/nixos/configuration.nix

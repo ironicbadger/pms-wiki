@@ -396,15 +396,6 @@ th, td {
     color: var(--md-default-fg-color);
 }
 
-.md-banner .md-typeset a {
-    color: #90caf9;
-}
-
-.md-banner .md-typeset a:is(:hover, :focus-visible) {
-    color: white;
-    text-decoration: underline;
-}
-
 [data-md-color-scheme="slate"] .md-header {
     background-color: #b53e16;
 }

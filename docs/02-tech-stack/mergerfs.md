@@ -4,7 +4,7 @@ description: Pool drives under one mount point with mergerfs on Debian or Proxmo
 
 # mergerfs
 
-The GitHub page describes mergerfs as "a featureful union filesystem ... geared towards simplifying storage and management of files across numerous commodity storage devices. It is similar to mhddfs, unionfs, and aufs".
+mergerfs lets you access files on several drives through one directory. For example, Jellyfin can read a single movie library while each film stays on its own disk. Pooling alone gives you no redundancy. I use [SnapRAID](snapraid.md) to protect against drive failures.
 
 This amazing project is developed and maintained by Antonio SJ Musumeci (aka [@_trapexit](https://twitter.com/_trapexit)). Back in 2019 I got the chance to speak with Antonio for an episode of [_Extras_](https://extras.show/) by [Jupiter Broadcasting](https://www.jupiterbroadcasting.com/) - if you're interested in this technology who better to hear about it from than the developer himself?!
 

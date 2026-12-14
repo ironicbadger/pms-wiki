@@ -1,4 +1,5 @@
 site_name: Perfect Media Server
+site_author: Alex Kretzschmar
 site_description: Build a Linux media server with open-source tools. Compare hardware, plan storage and follow the Proxmox installation guide.
 validation:
   links:
@@ -49,7 +50,6 @@ theme:
     - content.action.edit
     - search.highlight
     - search.share
-    - announce.dismiss
     - navigation.path # breadcrumbs at the top of each page
     - search.suggest
 hooks:
@@ -117,17 +117,6 @@ extra:
       name: Alex's Podcast - selfhosted.show
 nav:
   - News and Updates: blog/index.md
-  - JellyfinJune:
-    - 'jellyfinjune/index.md'
-    - Clients:
-      - tvOS buyer's guide: 'jellyfinjune/clients/tvos.md'
-    - Episode Notes:
-      - E1. Plex to Jellyfin: 'jellyfinjune/e01.md'
-      - E2. Jellyfin Matters: 'jellyfinjune/e02.md'
-      - E3. Jellyfin 12 RC1: 'jellyfinjune/e03.md'
-      - E4. tvOS Clients: 'jellyfinjune/e04.md'
-      - Livestreams:
-        - Apple TV clients: 'jellyfinjune/livestreams/apple-tv-clients.md'
   - 1. Overview:
     - 'index.md'
     - Getting Started: '01-overview/index.md'
@@ -175,3 +164,14 @@ nav:
     - Storage:
       - New Drive Burn-In Rituals: '06-hardware/new-drive-burnin.md'
       - HDD Purchase Methodology: '06-hardware/hdd-purchase-methodology.md'
+  - JellyfinJune:
+    - 'jellyfinjune/index.md'
+    - Clients:
+      - tvOS buyer's guide: 'jellyfinjune/clients/tvos.md'
+    - Episode Notes:
+      - E1. Plex to Jellyfin: 'jellyfinjune/e01.md'
+      - E2. Jellyfin Matters: 'jellyfinjune/e02.md'
+      - E3. Jellyfin 12 RC1: 'jellyfinjune/e03.md'
+      - E4. tvOS Clients: 'jellyfinjune/e04.md'
+      - Livestreams:
+        - Apple TV clients: 'jellyfinjune/livestreams/apple-tv-clients.md'

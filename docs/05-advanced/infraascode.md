@@ -6,7 +6,9 @@ description: See how configuration files, Docker Compose and version control can
 
 ![infraascodebook](../images/advanced/infraascodebook.jpg){: align=right width=200 }
 
-A few years ago, I read a book. That book was [Infrastructure as Code](https://infrastructure-as-code.com/book/) by Kief Moris. In this book, Kief lays out a framework for defining every part of your infrastructure in text files - or as we sometimes call it, code.
+Infrastructure as code means keeping the instructions for building your server in version-controlled files. If I need to rebuild an app, I can check its Docker Compose file for the image, ports and volumes I used.
+
+I picked up this approach from Kief Morris’s book [Infrastructure as Code](https://infrastructure-as-code.com/book/).
 
 This simple philosophy of managing configuration in the same way as we do with source code revolutionized the way I approach building systems. Tools like Ansible and Terraform may seem overkill for your average media server administrator but I firmly believe they have their place. An afternoon or two learning Ansible, and that is all it takes, will save you dozens of future afternoons scratching your head wondering how you accomplished something 3 weeks, 3 months or 3 years ago.
 

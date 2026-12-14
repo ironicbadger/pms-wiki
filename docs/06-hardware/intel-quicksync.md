@@ -4,13 +4,13 @@ description: Compare Intel CPUs for hardware video transcoding on a media server
 
 # Intel Quick Sync
 
-Media servers do not need to super power beasts of systems. For example, an 8th gen Intel CPU ran in [Alex's Example PMS Build](../01-overview/alexs-example-builds.md) for years now although more recently an upgrade to a 13th gen Intel i5-13600k CPU took place.
+Intel Quick Sync Video (QSV) uses the media hardware in compatible Intel processors to encode and decode video. For a Jellyfin or Plex server, that can free up the CPU when a client needs a different video format.
 
-Quick Sync (QSV) has been a game changing technology. It is a hardware media encoder built-in to most modern Intel CPUs and is capable of encoding 2 or more 4K streams at once which is perfectly sufficent for most use cases.
+[My server](../01-overview/alexs-example-builds.md) ran on an i5-8500 for years before I upgraded to an i5-13600K.
 
 ## Which CPU is the best?
 
-Best is of course a subjective term. But over the first half over 2024, Alex and a big chunk of the self-hosting community ran hundreds of CPU tests to benchmark QSV in the first public test of its type. For full thoughts, see the [blog post](https://blog.ktz.me/the-best-media-server-cpu-in-the-world/).
+Start with the codecs your clients need and the number of simultaneous transcodes you expect. In early 2024 the community and I ran hundreds of Quick Sync tests. Compare the results below or read [how we tested the CPUs](https://blog.ktz.me/the-best-media-server-cpu-in-the-world/).
 
 <p align="center">
 <img alt="igputop" src="/images/hardware/igpu-cpu-graph.png">
@@ -22,6 +22,6 @@ Performance per watt is class leading too. In our testing it draws 10w or less u
 
 ## Playback
 
-Modern applications for media playback like [Jellyfin](https://jellyfin.org/) and [Plex](https://jellyfin.org/) support QSV for hardware transcoding. Unfortunately Plex lock it behind a paid Plex Pass option but it is well supported.
+Modern applications for media playback like [Jellyfin](https://jellyfin.org/) and [Plex](https://www.plex.tv/) support QSV for hardware transcoding. Unfortunately Plex lock it behind a paid Plex Pass option but it is well supported.
 
 More info is available in the [Plex hardware acceleration guide](../05-advanced/passthrough-igpu-gvtg.md#plex-hardware-acceleration).
