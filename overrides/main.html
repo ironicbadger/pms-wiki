@@ -3,9 +3,6 @@
 {% block extrahead %}
   {{ super() }}
   <meta property="og:site_name" content="{{ config.site_name | e }}">
-  {% if page and page.file.src_uri == "index.md" %}
-    <meta name="msvalidate.01" content="D604E9D7B544A50EA2D19FC10913646D">
-  {% endif %}
   {% if structured_data %}
     <script type="application/ld+json">{{ structured_data | tojson }}</script>
   {% endif %}
