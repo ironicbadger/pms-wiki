@@ -35,7 +35,7 @@ mkdocs serve
 
 In both cases the site will be available at `localhost:8000`.
 
-To run the production-style nginx image locally:
+To test the nginx image locally:
 
 ```bash
 docker compose up --build
@@ -43,7 +43,18 @@ docker compose up --build
 
 ## Deployment
 
-To deploy the site, push to `main`, and a GitHub action will do the rest.
+A push to `main` starts **Build Pages site** in GitHub Actions. After the build passes, **Publish Cloudflare Pages** uploads the checked static files to `pms-wiki.pages.dev`.
+
+Pull requests from branches in this repository get a preview at `pr-<number>.pms-wiki.pages.dev`. Open the publish run summary for the URL of that specific build. Pull requests from forks run the build checks only.
+
+To check the upload locally, install the dependencies above and Cairo for social cards. Run these commands from the repository root with a fresh output directory.
+
+```bash
+mkdocs build --strict --clean
+python tools/prepare_pages.py pages-dist
+```
+
+The publisher uses the `pages` GitHub environment on `main`. Keep the Cloudflare token in its `CLOUDFLARE_API_TOKEN` secret and the account ID in its `CLOUDFLARE_ACCOUNT_ID` variable. The build needs neither.
 
 ## Contributing
 
