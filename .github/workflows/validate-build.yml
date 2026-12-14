@@ -1,55 +1,43 @@
-name: Validate MkDocs Build
-
+name: Build Pages site
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths:
-      - 'docs/**'
-      - 'overrides/**'
-      - 'mkdocs.yml'
-      - 'requirements.txt'
-      - '.github/workflows/validate-build.yml'
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
-        
-      - name: Setup Python
-        uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.x'
-          
-      - name: Cache pip packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt', '**/mkdocs.yml') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-            
-      - name: Install MkDocs and dependencies
+          python-version: '3.12'
+          cache: pip
+      - name: Install MkDocs and social card dependencies
         run: |
-          pip install --upgrade pip
-          pip install -r requirements.txt
-          
-      - name: Build MkDocs site
-        run: mkdocs build --strict --verbose
-        
-      - name: Check for build warnings
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcairo2
+          python -m pip install -r requirements.txt
+      - name: Build and check the static site
         run: |
-          mkdocs build --strict 2>&1 | tee build.log
-          if grep -q "WARNING" build.log; then
-            echo "::warning::Build completed with warnings. Please review the output above."
-          fi
-          
-      - name: Upload build artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
+          mkdocs build --strict --clean
+          python tools/prepare_pages.py pages-dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: mkdocs-build-site
-          path: site/
+          name: pages-site
+          path: pages-dist/
+          if-no-files-found: error
           retention-days: 7
