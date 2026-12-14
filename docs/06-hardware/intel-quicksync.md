@@ -1,3 +1,7 @@
+---
+description: Compare Intel CPUs for hardware video transcoding on a media server using Quick Sync benchmark results from the community.
+---
+
 # Intel Quick Sync
 
 Media servers do not need to super power beasts of systems. For example, an 8th gen Intel CPU ran in [Alex's Example PMS Build](../01-overview/alexs-example-builds.md) for years now although more recently an upgrade to a 13th gen Intel i5-13600k CPU took place.

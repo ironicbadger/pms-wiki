@@ -1,6 +1,10 @@
+---
+description: Learn what the Linux kernel and distributions do, then explore the storage and container tools used in Perfect Media Server.
+---
+
 # Linux
 
-![linux](../../images/logos/linux.jpg){: align=right width=300 }
+![Tux, the Linux mascot](../../images/logos/tux.png){ align=right width="104" }
 
 Ah, [Linux](https://linux.org). This game changing, pioneering, free and open source software is the foundation upon which everything that PMS is, is built.
 

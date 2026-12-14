@@ -1,4 +1,5 @@
 ---
+description: Find the results of eight months of community Intel Quick Sync testing and Alex’s analysis of CPUs for media servers.
 title: Quick Sync Video Testing Results
 date: 2024-05-11
 authors: [ironicbadger]

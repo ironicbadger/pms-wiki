@@ -1,27 +1,26 @@
+---
+description: Choose between Proxmox, NixOS and Ubuntu for a home media server and find the step-by-step Proxmox installation guide.
+---
+
 # Installation
 
 ## Which distro should I pick?
 
-You are at a cross-roads and must pick a path, it's time to pick an OS. Everyone has a different set of requirements but if in doubt it is my recommendation that you proceed with Proxmox.
+For a new build, I recommend **Proxmox**. I use it throughout my homelab, including [my own media server](../01-overview/alexs-example-builds.md).
 
-This is because Proxmox ships an Ubuntu userspace on top of a stable Debian base with a modified Ubuntu kernel. This means you get the benefits of ZFS without having to rely on DKMS. You also gain the ability to run virtual machines and LXCs from a slick web UI.
+[Install PMS on Proxmox :material-arrow-right:](manual-install-proxmox.md){ .md-button .md-button--primary }
 
-Previously, this site recommended Ubuntu. And whilst it isn't perfect - things like weird choices about pushing proprietary app packaging formats like SNAP [^1] that you can't easily disable[^2]. But Canonical's courage to ship ZFS and provide bi-annual LTS meant it was been a predictable, reliable and dependable long term option to build PMS on top of.
+If you're weighing other options, consider how you want to manage storage, run applications and update the OS. You can also compare [NixOS](#nixos) and [Ubuntu](#ubuntu) below.
 
-Ultimately, there's no right or wrong answer. Ubuntu, Proxmox, Debian, NixOS, Arch, SUSE, or whatever else will work just fine as a NAS. The main things to watch out for are software availability in a timely fashion (_cough, cough debian_) and whether you can stomach DKMS builds for things like ZFS or not. For what it's worth, I use Proxmox everywhere as the PMS base OS in my homelab. Full details are available in [Alex's PMS Example Build](../01-overview/alexs-example-builds.md) if you're curious.
-
-!!! info
-    The original incarnation of PMS used Debian. Then migrated to Ubuntu Server. Before finally landing and settling on Proxmox for a long while. Adventures with NixOS continue but Proxmox remains the recommended target for most users.
+If you’re comparing dedicated NAS platforms, see the [NAS software comparison](../01-overview/nas-software-comparison.md).
 
 ## Proxmox
 
-[Proxmox](../02-tech-stack/proxmox.md) is the PMS defacto base OS these days. It's a bastardized version of debian and ubuntu smushed together with some "proxmox sauce" thrown in on top.
-
-This means you get ZFS support out the box, a VM and LXC hosting platform with a fully featured web interface and an API to automate tools like Ansible and Terraform against if that floats your boat. Combine that with Proxmox's ability to cluster multiple nodes together for failover, migration, and storage and it becomes quite a compelling option as a base OS for PMS.
+[Proxmox](../02-tech-stack/proxmox.md) gives you ZFS support out of the box. You can manage virtual machines and LXC containers from a web browser, automate tasks through the API and cluster multiple servers together.
 
 !!! success "Proxmox is the right choice for you if:"
 
-    1. You like a stable base distro on debian
+    1. You like a stable Debian base
     2. You want to run Virtual Machines
     3. You want to run LXC containers
     4. You want to use ZFS
@@ -30,9 +29,7 @@ This means you get ZFS support out the box, a VM and LXC hosting platform with a
 
 ## NixOS
 
-[NixOS](../02-tech-stack/nixos.md) is brand new to me and PMS for 2023. It's a marked change in the way of approaching Linux and system configuration and it isn't ready for everyone yet.
-
-The documentation is lacking in key areas - namely Flakes - due to a glacial pace of governance and an abdundance of caution when making radical changes to the configuration structure of the system. This sound like negatives but in the long run, they aren't. The downside is it means right now, the new NixOS user experience is a bit messy.
+[NixOS](../02-tech-stack/nixos.md) lets you describe your system in configuration files. That makes it easier to reproduce a build, but expect a learning curve if you're used to managing a server by hand.
 
 !!! success "NixOS is the right choice for you if:"
 
@@ -44,19 +41,13 @@ The documentation is lacking in key areas - namely Flakes - due to a glacial pac
 
 ## Ubuntu
 
-[Ubuntu](https://ubuntu.com) is the old default installation for PMS. These days however, Proxmox is the default choice. This is due to being more aligned with the types of things we're more likely to do with a headless server such as running containers, VMs and not using this system as a desktop.
-
-The "old" [manual installation guide for Ubuntu](manual-install-ubuntu.md) remains public mostly for posterity and because it's insanely detailed covering every step of building an Ubuntu system from scratch.
+[Ubuntu](https://ubuntu.com) was the original recommendation after Debian. If you're already comfortable with Ubuntu Server, you can follow the [archived Ubuntu installation guide](manual-install-ubuntu.md). It covers the full build, but some steps are specific to older releases.
 
 !!! success "Ubuntu is the right choice for you if:"
 
     1. You're already running it and are happy with it
     2. You want a faster update cycle than Proxmox provides
     3. You like the 2 year LTS release cadence
-    4. You need ZFS without resorting DKMS
+    4. You need ZFS without resorting to DKMS
     5. You don't mind Snaps being part of a server OS
     6. You don't mind Canonical marketing to you in the terminal
-
-[^1]: [snapcraft.io](https://snapcraft.io/)
-[^2]: [Disabling Snaps in Ubuntu 20.04](https://news.ycombinator.com/item?id=22972661)
-[^3]: [Debian derivatives](https://www.debian.org/derivatives/)

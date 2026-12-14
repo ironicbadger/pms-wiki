@@ -1,10 +1,10 @@
 ---
-description: Perfect Media Server is a 100% open-source collection of technologies enabling you to build your own media server from scratch and runs on Linux.
+description: Build your own Linux media server with open-source software.
 ---
 
 # What is "Perfect Media Server"?
 
-Perfect Media Server (PMS) is a 100% open-source collection of technologies enabling you to build your own media server from scratch and runs on Linux.
+Perfect Media Server (PMS) is a guide to building your own Linux media server with open-source software.
 
 Under the hood, it's built around the following technologies:
 
@@ -14,13 +14,13 @@ Under the hood, it's built around the following technologies:
     + [mergerfs](../02-tech-stack/mergerfs.md)
     + [SnapRAID](../02-tech-stack/snapraid.md)
     + [ZFS](../02-tech-stack/zfs.md)
-+ containers
-    + [docker](../02-tech-stack/docker.md) - container runtime
-    + [docker-compose](../02-tech-stack/docker-compose.md) - container management
++ Containers
+    + [Docker](../02-tech-stack/docker.md) - container runtime
+    + [Docker Compose](../02-tech-stack/docker-compose.md) - container management
 
 ## The requirements
 
-Media servers generally run 24/7, needs lots of hard drives and often run apps to compliment the experience such as Plex, Nextcloud and so on - see the [top 10 self-hosted app list](../04-day-two/top10apps.md) for inspiration there. PMS sets out to fulfil the following requirements:
+Media servers often run around the clock, manage multiple drives and host apps like Plex and Nextcloud. See the [top 10 self-hosted apps](../04-day-two/top10apps.md) for ideas. Here’s what I want from my server.
 
 * Act as a NAS type device serving files across the network
 * Support the primary use-case of "write once - read many" for media files
@@ -34,17 +34,15 @@ Media servers generally run 24/7, needs lots of hard drives and often run apps t
 * Saturate a gigabit LAN connection
 * Run multiple applications at once using containers
 
-PMS requires a bit more elbow grease to setup compared with other solutions but you are in complete control of every aspect of your system and once it's done it will just keep on going for years to come.
-
-On top of that, the software used is all open source which means you'll never be at the mercy of a companies decision to change tack leaving you locked in to a legacy solution. Furthermore there are no license fees to pay and perhaps best of all, there’s a comprehensive guide on how you can set this up yourself!!
+PMS takes a little more work to set up, but you control the system and can change one component at a time.
 
 ## How do I dive in?
 
-You've already found your way to this site so you're in a good spot. Organising so much information has been a labour of love for several months but a good place to start would be familiarising yourself with the primary tech stack components before moving onto the installation section.
+1. See [my example build](alexs-example-builds.md) to get a feel for the hardware.
+2. Explore [the tech stack](../02-tech-stack/index.md) to decide how to manage storage and run apps.
+3. [Choose an operating system](../03-installation/index.md) or go straight to the [Proxmox walkthrough](../03-installation/manual-install-proxmox.md).
 
-We cover some hardware topics here as well but you might want to go and check out my friends over at [serverbuilds.net](https://serverbuilds.net) for some interesting, low cost ideas in that department.
-
-Beyond that go ahead and make extensive use of the search feature which can be invoked with `/`, just like in Vim.
+Press ++slash++ to search from any page.
 
 You can find me on the [Self-Hosted podcast Discord server](https://discord.gg/efhGsp75dx) or [Twitter](https://twitter.com/ironicbadger) where I'm @IronicBadger if you have questions, concerns or feedback about the site. Please also consider contributing [via PR](https://github.com/IronicBadger/pms-wiki/) if you find something that needs fixing.
 

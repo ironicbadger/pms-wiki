@@ -1,3 +1,7 @@
+---
+description: Inspect an example configuration.nix file for a NixOS media server, including hardware imports and system settings.
+---
+
 # An Example `configuration.nix` file for PMS
 
 ``` nix

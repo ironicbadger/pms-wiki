@@ -1,5 +1,6 @@
 # ignore rendered site
 site/
+__pycache__/
 .cache/
 .test-secrets
 .vscode/

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for file in pages %}
+  {%- set page = file.page %}
+  {%- if not page.is_link and page.canonical_url and not page.meta.is_alias %}
+  <url>
+    <loc>{{ page.canonical_url | e }}</loc>
+    {%- if page.update_date and file.src_uri != "blog/index.md" %}
+    <lastmod>{{ page.update_date }}</lastmod>
+    {%- endif %}
+  </url>
+  {%- endif %}
+  {%- endfor %}
+</urlset>

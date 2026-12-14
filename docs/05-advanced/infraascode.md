@@ -1,3 +1,7 @@
+---
+description: See how configuration files, Docker Compose and version control can make a home server easier to rebuild and maintain.
+---
+
 # Infrastructure as Code
 
 ![infraascodebook](../images/advanced/infraascodebook.jpg){: align=right width=200 }
@@ -45,12 +49,14 @@ Terraform creates the infrastructure. Ansible configures the infrastructure.
 
 ### Ansible
 
-![ansible-logo](../images/logos/ansible_logo_wide.png)
+![Ansible](../images/logos/ansible-light.svg#only-light){ width="360" }
+![Ansible](../images/logos/ansible-dark.svg#only-dark){ width="360" }
 
 Ansible is an open-source software provisioning, configuration management, and application-deployment tool enabling infrastructure as code.
 
 ### Terraform
 
-![terraform-logo](../images/logos/terraform_logo_wide.png)
+![Terraform](../images/logos/terraform-light.svg#only-light){ width="380" }
+![Terraform](../images/logos/terraform-dark.svg#only-dark){ width="380" }
 
 Terraform is a tool to express the nuts of bolts of infrastructure as code. Think VMs, load balancers, storage, DNS, etc defined as code and stored in versioned source control.

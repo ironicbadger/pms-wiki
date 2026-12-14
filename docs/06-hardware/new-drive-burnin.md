@@ -1,11 +1,15 @@
+---
+description: See how to test a new hard drive before adding it to your NAS, with a walkthrough of Alex’s drive burn-in process.
+---
+
 That new hard drive. Should you trust it? Maybe.
 
 !!! info
-    The text of this article was originally published on [https://blog.linuxserver.io/2018/10/29/new-hard-drive-rituals/](https://blog.linuxserver.io/2018/10/29/new-hard-drive-rituals/).
+    The text of this article was originally published on [https://www.linuxserver.io/blog/2018-10-29-new-hard-drive-rituals](https://www.linuxserver.io/blog/2018-10-29-new-hard-drive-rituals).
 
 <p align="center">
 <figure markdown>
-<iframe width="740" height="415" src="https://www.youtube.com/embed/09PTfJWF7T8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" width="740" height="415" src="https://www.youtube.com/embed/09PTfJWF7T8" title="Choosing hard drives for a media server" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <figcaption>A recent video from my KTZ Systems YouTube channel on the topic of hard drives.</figcaption>
 </figure>
 </p>

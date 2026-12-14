@@ -1,5 +1,5 @@
 ---
-description: Seeing as so many of you asked for it, here's what Alex does. Here are his hardware and software stacks - updated regularly.
+description: See how Alex’s home media server evolved from 2022 to 2024, with hardware lists, storage choices and the containers each build ran.
 ---
 
 # Alex's PMS Stack
@@ -82,7 +82,7 @@ Here's a high level overview snapshot of my PMS implementation as it stands righ
     | [FreshRSS](https://freshrss.org/index.html)      | Self-hosted RSS and Atom feed aggregator   | - tbd -   |
     | [Wallabag](https://wallabag.org/)                | Save and classify articles. Read them later.   | - tbd -   |
 
-    See my infra repo for a [full container list](https://github.com/ironicbadger/infra/blob/master/group_vars/morpheus.yaml#L275).
+    See the [container list for this build](https://github.com/IronicBadger/infra/blob/96d694e389173bbc65d64623e18fe9e080d4be3b/group_vars/morpheus.yaml#L294).
 
 === "May 2022"
 
@@ -122,7 +122,7 @@ Here's a high level overview snapshot of my PMS implementation as it stands righ
     | [Smokeping](https://oss.oetiker.ch/smokeping/)   | Latency measurement and graphing tool      | [Top 10 Apps - Honorable mentions](../04-day-two/top10apps.md#honorable-mentions)   |
     | [Librespeed](https://librespeed.org/)            | Self-hosted speedtest tool                 | [Top 10 Apps - Honorable mentions](../04-day-two/top10apps.md#honorable-mentions) |
 
-    See my infra repo for a [full container list](https://github.com/ironicbadger/infra/blob/master/group_vars/morpheus.yaml#L275).
+    See the [container list for this build](https://github.com/IronicBadger/infra/blob/afaa305b7ac398463ee6105f1f16056bb7b2a8ac/group_vars/morpheus.yaml#L277).
 
     ![motherboard](../images/hardware/asrockmobo.jpg)
 

@@ -1,3 +1,7 @@
+---
+description: Configure Traefik with Docker labels, Cloudflare DNS and Let’s Encrypt to serve an nginx container over HTTPS.
+---
+
 # Automatic TLS 101 for Docker in 2021 - Using Traefik, Cloudflare, Let’s Encrypt and Namecheap
 
 In this article we will be discussing reverse proxies, how they will enable you to securely expose webapps running on your LAN to the outside world, and how to automate issuing TLS (the artist formerly known as SSL) certificates using Let's Encrypt, Traefik, Cloudflare and Namecheap.
@@ -14,7 +18,7 @@ Traefik is the brains of the operation here acting as a middle man between multi
 There are quite a few moving parts to this operation but in essence, it's a simple transaction - albeit one with quite a few steps.
 
 <figure>
-  <img src="/images/traefik101/tls-cert-issuing-sequence.png"/>
+  <img src="/images/traefik101/tls-cert-issuing-sequence.png" alt="Traefik requests a certificate from Let’s Encrypt and verifies domain ownership through Cloudflare DNS"/>
   <figcaption><a href="/images/traefik101/tls-cert-issuing-sequence.png" target="_blank">Click here for full resolution</a> - This diagram shows the sequence of issuing a TLS certificate automatically.</figcaption>
 </figure>
 
@@ -57,7 +61,7 @@ The first component of this architecture is [Traefik](https://traefik.io/), a re
 ![reverse-proxy-digram](../../images/traefik101/reverseproxy.png)
 
 !!! info
-    Traefik supports numerous [providers](https://doc.traefik.io/traefik/https/acme/#providers) for DNS challenge verification, but we will only be discussing Cloudflare in the scope of this article. Using Cloudflare for DNS [is free](https://www.cloudflare.com/plans/). You are welcome to use other DNS providers, but will need to adjust these steps according to Traefik's provider documentation if you do.
+    Traefik supports numerous [providers](https://go-acme.github.io/lego/dns/) for DNS challenge verification, but we will only be discussing Cloudflare in the scope of this article. Using Cloudflare for DNS [is free](https://www.cloudflare.com/plans/). You are welcome to use other DNS providers, but will need to adjust these steps according to Traefik's provider documentation if you do.
 
 ## A simple start
 
@@ -99,23 +103,23 @@ services:
 
 Using this configuration we'll end up with an nginx container running at `nginx.perfectmediaserver.com` with a valid TLS certificate, like this:
 
-<img src="/images/traefik101/nginx.png" align="center">
+<img src="/images/traefik101/nginx.png" alt="The nginx welcome page served through Traefik" align="center">
 
-In this example I used Cloudflare but you can use any other DNS provider from this [list](https://doc.traefik.io/traefik/https/acme/#providers) provided by Traefik. If using another provider replace `CLOUDFLARE_*` environment variables with those suitable for your provider.
+In this example I used Cloudflare but you can use any other DNS provider from this [list](https://go-acme.github.io/lego/dns/) provided by Traefik. If using another provider replace `CLOUDFLARE_*` environment variables with those suitable for your provider.
 
 ## Domain Setup - Namecheap
 
 There are many options out there for domain registrars but I have used [namecheap](https://www.namecheap.com/) for over a decade now. It's considered good practice (though not required) to register your domain in a different place from where the DNS nameservers resides. To configure a namecheap domain to work with Cloudflare first we need to login to our namecheap dashboard and click `MANAGE`.
 
-<img src="/images/traefik101/namecheap-manage.png" align="center">
+<img src="/images/traefik101/namecheap-manage.png" alt="Manage button beside the domain in Namecheap" align="center">
 
 Next under `NAMESERVERS` clear out all existing values and select `Custom DNS`.
 
-<img src="/images/traefik101/namecheap-nameservers.png" align="center">
+<img src="/images/traefik101/namecheap-nameservers.png" alt="Custom DNS selected under Nameservers in Namecheap" align="center">
 
 The values you will need to enter into this section can be found over at your Cloudflare account as shown here.
 
-<img src="/images/traefik101/cloudflare-nameservers.png" align="center">
+<img src="/images/traefik101/cloudflare-nameservers.png" alt="The nameserver values assigned by Cloudflare" align="center">
 
 These will most likely be different from the ones shown below, that is normal. Just input them into namecheap and wait for DNS propagation to work.
 
@@ -158,7 +162,7 @@ Whilst you are first trying all this stuff out it might be a good idea to use th
 
 Traefik creates a corresponding service and router for each container. This is a long and potentially complex topic to _understand_ but comprehension is not a pre-requisite for usage to begin with.
 
-Full documentation is available in the [Traefik Docker provider docs](https://doc.traefik.io/traefik/routing/providers/docker/).
+Full documentation is available in the [Traefik Docker provider docs](https://doc.traefik.io/traefik/reference/routing-configuration/other-providers/docker/).
 
 ## Traefik and TLS apps (like Unifi)
 
@@ -174,4 +178,4 @@ Traefik relies on apps to have the correct ports exposed in its Dockerfile. We c
 
 ## A more complete example
 
-You can find a more complex [Traefik docker-compose example in my infra repo](https://github.com/IronicBadger/infra/blob/master/dev/traefik/docker-compose.yaml).
+You can find a more complex [archived Traefik Compose example in my infra repo](https://github.com/IronicBadger/infra/blob/e36eb2c83bd82fd4b969ea7cd1cb64259c1d3589/dev/traefik/docker-compose.yaml).

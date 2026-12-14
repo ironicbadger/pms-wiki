@@ -1,3 +1,7 @@
+---
+description: Watch the JellyfinJune playlist and find episode notes, livestreams and comparisons of Jellyfin clients for Apple TV.
+---
+
 # JellyfinJune
 
 JellyfinJune is a month-long KTZ Systems series about moving media serving back toward open, self-hosted software. These notes collect the supporting snippets, links, and loose extras that would otherwise live in a separate `jellyfin-goodies` repo.
@@ -5,7 +9,7 @@ JellyfinJune is a month-long KTZ Systems series about moving media serving back 
 The material here is intentionally practical: watch the episode or livestream, copy the useful bits, then adapt paths, domains, users, and hardware devices to your own Perfect Media Server.
 
 <div class="video-embed">
-<iframe src="https://www.youtube.com/embed/videoseries?list=PLmaj94hXs3GFbjVg5UkdnpmO_HxCIMOXM&index=1" title="Jellyfin June playlist on YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" src="https://www.youtube.com/embed/videoseries?list=PLmaj94hXs3GFbjVg5UkdnpmO_HxCIMOXM&index=1" title="Jellyfin June playlist on YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 ## Episodes

@@ -1,3 +1,7 @@
+---
+description: Explore Alex’s favourite self-hosted apps for streaming media, sharing files and managing a home server, including Jellyfin, Plex and Nextcloud.
+---
+
 # My Top 10 Self-Hosted apps
 
 Once you have a server running 24/7 in your life, you'll quickly start wondering if there is more you can do with it. Replace video streaming services, or Google Drive, or host your own Home Automation system. Here's a list of some of my favorite self-hosted app picks.
@@ -5,7 +9,7 @@ Once you have a server running 24/7 in your life, you'll quickly start wondering
 The [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) list details [Free](https://en.wikipedia.org/wiki/Free_software) Software network services and web applications which can be hosted locally. There is also a [Non-Free](https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/non-free.md) page.
 
 <p align="center">
-<iframe src="https://player.fireside.fm/v2/dUlrHQih+KXqyZUPK?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="Self-hosted apps podcast episode" src="https://player.fireside.fm/v2/dUlrHQih+KXqyZUPK?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
 </p>
 
 My YouTube channel - [KTZ Systems](https://www.youtube.com/@ktzsystems) - is still in its early days but I'm building a playlist of [self-hosted app spotlights](https://www.youtube.com/playlist?list=PLmaj94hXs3GG9yIc4nB5CdIBQ9nAays0I) you might enjoy.
@@ -24,10 +28,10 @@ Jellyfin serves no business model, and is not subject to the gradual enshitifica
 It really is worth a look if you haven't tried it in a while. Client updates are coming thick and fast and the server side of things has improved hugely as well. Jellyfin is the future of media servers, no doubt. The KTZ Systems JellyfinJune series digs into the switch from Plex, Jellyfin 12 and the growing client ecosystem.
 
 <p align="center">
-<iframe width="740" height="415" src="https://www.youtube.com/embed/videoseries?list=PLmaj94hXs3GFbjVg5UkdnpmO_HxCIMOXM&index=1" title="JellyfinJune playlist on YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" width="740" height="415" src="https://www.youtube.com/embed/videoseries?list=PLmaj94hXs3GFbjVg5UkdnpmO_HxCIMOXM&index=1" title="JellyfinJune playlist on YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </p>
 
-[Plex](https://plex.tv) is the reason you're even reading this page. It's what got me interested in Linux in the first place and is somewhat of a gateway drug for self-hosting and can be run as a [container](https://hub.docker.com/r/plexinc/pms-docker/). However, it is not open source and the general posture of Plex as a company gives me pause. They continue to add features and streaming services that [no-one asked for](https://www.reddit.com/r/PleX/comments/e62nbt/how_do_you_disable_the_new_plex_movies_feature/) - [or wants](https://old.reddit.com/r/selfhosted/comments/zw4k2h/what_has_plex_done_lately_that_you_didnt_like/).
+[Plex](https://plex.tv) is the reason you're even reading this page. It's what got me interested in Linux in the first place and is somewhat of a gateway drug for self-hosting and can be run as a [container](https://hub.docker.com/r/plexinc/pms-docker/). However, it is not open source and the general posture of Plex as a company gives me pause. They continue to add features and streaming services that [no-one asked for](https://www.reddit.com/r/PleX/comments/e62nbt/how_do_you_disable_the_new_plex_movies_feature/) - [or wants](https://www.reddit.com/r/selfhosted/comments/zw4k2h/what_has_plex_done_lately_that_you_didnt_like/).
 
 **Similar or related projects:**
 
@@ -49,7 +53,8 @@ Home Assistant can be run as a standalone container, on a Raspberry Pi, as a VM 
 
 ## 3. Immich
 
-![immich-logo](../images/logos/immich-logo-stacked-dark.svg){: align=right width=200 }
+![Immich](../images/logos/immich-logo-stacked-light.svg#only-light){ align=right width="175" }
+![Immich](../images/logos/immich-logo-stacked-dark.svg#only-dark){ align=right width="175" }
 
 [Immich](https://immich.app/) is a self-hosted photo management and backup solution that is better at what it does than any of the major proprietary tech company owned solutions Whilst most people are OK with sending their photos off to the cloud for big-tech to process them, monetize them via AI and what have you, some of us aren't.
 
@@ -59,7 +64,8 @@ Immich recently [joined FUTO](https://immich.app/blog/2024/immich-core-team-goes
 
 ## 4. Paperless-ngx
 
-![paperless-ngx-logo](../images/logos/paperless-ngx-logo.svg){: align=right width=160 }
+![Paperless-ngx](../images/logos/paperless-ngx-logo.svg#only-light){ align=right width="112" }
+![Paperless-ngx](../images/logos/paperless-dark.svg#only-dark){ align=right width="112" }
 
 [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) is a document management system that turns piles of PDFs, scans, receipts, manuals and letters into a searchable archive.
 
@@ -72,7 +78,8 @@ This is one of those apps that feels boring until it quietly becomes essential. 
 
 ## 5. Nextcloud
 
-![nextcloud-logo](../images/logos/nextcloud-logo.svg){: align=right width=170 }
+![Nextcloud](../images/logos/nextcloud-logo.svg#only-light){ align=right width="150" }
+![Nextcloud](../images/logos/nextcloud-white.svg#only-dark){ align=right width="150" }
 
 [Nextcloud](https://nextcloud.com/) - The self-hosted productivity platform that keeps you in control.
 
@@ -93,8 +100,8 @@ It can be a bit unreliable and unwieldy to administer at times - especially arou
 
 ## 6. Vaultwarden
 
-<img class="top10-logo-light" alt="vaultwarden-logo" src="/images/logos/vaultwarden-logo.svg" align="right" width="220">
-<img class="top10-logo-dark" alt="vaultwarden-logo" src="/images/logos/vaultwarden-logo-white.svg" align="right" width="220">
+![Vaultwarden](../images/logos/vaultwarden-logo.svg#only-light){ align=right width="220" }
+![Vaultwarden](../images/logos/vaultwarden-logo-white.svg#only-dark){ align=right width="220" }
 
 [Vaultwarden](https://github.com/dani-garcia/vaultwarden) is an unofficial Bitwarden-compatible server written in Rust. It provides the Bitwarden client experience with a much lighter server footprint, which makes it a popular choice for small self-hosted installs.
 
@@ -107,8 +114,8 @@ I would not put a password vault on the internet casually, but with HTTPS, backu
 
 ## 7. Caddy
 
-<img class="top10-logo-light" alt="caddy-logo" src="/images/logos/caddy-logo.svg" align="right" width="220">
-<img class="top10-logo-dark" alt="caddy-logo" src="/images/logos/caddy-logo-dark.svg" align="right" width="220">
+![Caddy](../images/logos/caddy-logo.svg#only-light){ align=right width="220" }
+![Caddy](../images/logos/caddy-logo-dark.svg#only-dark){ align=right width="220" }
 
 Yes, I know. A reverse proxy isn't the most terribly exciting inclusion in this list but it is one of the most important. [Caddy](https://caddyserver.com/) is my current default recommendation for most self-hosters because it makes HTTPS boring in the best possible way.
 
@@ -154,8 +161,8 @@ It is not trying to replace a full Prometheus and Grafana stack for complex envi
 
 ## 10. Karakeep
 
-<img class="top10-logo-light" alt="karakeep-logo" src="/images/logos/karakeep-logo.png" align="right" width="220">
-<img class="top10-logo-dark" alt="karakeep-logo" src="/images/logos/karakeep-logo-white.png" align="right" width="220">
+![Karakeep](../images/logos/karakeep-logo.png#only-light){ align=right width="220" }
+![Karakeep](../images/logos/karakeep-logo-white.png#only-dark){ align=right width="220" }
 
 [Karakeep](https://karakeep.app/) is a self-hosted bookmark and read-it-later app for links, notes and images. It saves pages, indexes their contents and gives you a private place to keep the kind of web clippings that otherwise end up scattered across browser profiles, chat windows and half-forgotten notes.
 

@@ -1,3 +1,7 @@
+---
+description: Compare Proxmox, Unraid, TrueNAS and OpenMediaVault from the perspective of a home NAS builder.
+---
+
 # NAS Software Comparison
 
 This page serves as an opinionated comparison between the main players in the Home NAS space.

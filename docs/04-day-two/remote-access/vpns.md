@@ -1,3 +1,7 @@
+---
+description: Compare WireGuard, Tailscale and OpenVPN for remote access to a home server, with a video on using DNS across multiple sites.
+---
+
 # VPNs
 
 VPNs are common place these days. Many folks use them to pretend to be in a country they are not to avoid geoblocks with streaming services or to connect to their place of work. They can also be used to hide your immediate identity online so are often used to sail the seven seas and should _definitely_ be used on any kind of public wifi.
@@ -6,11 +10,12 @@ We can use VPNs for more than this though. By using a VPN to secure the traffic 
 
 ## WireGuard VPN
 
-WireGuard was first merged to the Linux kernel v5.6 in March 2020 [^1]. A relative newcomer to the VPN scene the project took a completely fresh approach to VPNs and aims to be "faster[^2], simpler[^3], leaner" than other VPN technologies. The OpenVPN codebase is approximiately 70,000 lines long[^4] compared just 4,000 with WireGuard.
+[WireGuard](https://www.wireguard.com/) is a VPN that uses public keys to identify peers. It joined the Linux kernel in [version 5.6](https://arstechnica.com/gadgets/2020/01/linus-torvalds-pulled-wireguard-vpn-into-the-5-6-kernel-source-tree/). The project publishes a [quick start guide](https://www.wireguard.com/quickstart/) and [performance comparisons](https://www.wireguard.com/performance/).
 
 ## Tailscale
 
-![tailscale-logo](../../images/logos/tailscale.png){: align=right width=20% }
+![Tailscale](../../images/logos/tailscale-light.svg#only-light){ align=right width="115" }
+![Tailscale](../../images/logos/tailscale-dark.svg#only-dark){ align=right width="115" }
 
 [Tailscale](https://tailscale.com/selfhosted/) is a mesh VPN that uses Wireguard under the hood. It works like an [overlay network](https://tailscale.com/blog/how-tailscale-works/) between the computers of your networks - using [NAT traversal](https://tailscale.com/blog/how-nat-traversal-works/).
 
@@ -25,7 +30,7 @@ To assuage those worried about the control server being a closed source, hosted 
 
 <p align="center">
 <figure markdown>
-<iframe width="740" height="415" src="https://www.youtube.com/embed/Uzcs97XcxiE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" width="740" height="415" src="https://www.youtube.com/embed/Uzcs97XcxiE" title="Routing traffic between sites with Tailscale MagicDNS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <figcaption>Here's how I use Tailscale's MagicDNS feature to route traffic across multiple physical sites.</figcaption>
 </figure>
 </p>
@@ -33,5 +38,3 @@ To assuage those worried about the control server being a closed source, hosted 
 ## OpenVPN
 
 OpenVPN is pretty much limited to legacy infrastructure at this point. There is very little reason to consider standing up a new instance of OpenVPN.
-
-[1]: https://arstechnica.com/gadgets/2020/01/linus-torvalds-pulled-wireguard-vpn-into-the-5-6-kernel-source-tree/

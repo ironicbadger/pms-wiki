@@ -1,11 +1,25 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  {% if page and page.file.src_uri == "index.md" %}
+    <script type="application/ld+json">
+      {{ {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": config.site_name,
+        "url": page.canonical_url
+      } | tojson }}
+    </script>
+  {% endif %}
+{% endblock %}
+
 {% block announce %}
-  <strong>#JellyfinJune</strong> is live:
   <a href="{{ 'jellyfinjune/' | url }}">
     <span class="twemoji">
       {% include ".icons/fontawesome/brands/youtube.svg" %}
     </span>
-    <strong>watch the playlist and grab the companion notes</strong>
+    <strong>#JellyfinJune playlist and episode notes</strong>
   </a>
 {% endblock %}

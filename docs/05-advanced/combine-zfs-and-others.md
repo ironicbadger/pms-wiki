@@ -1,6 +1,10 @@
+---
+description: Combine ZFS and other filesystems under one mergerfs mount and choose a file creation policy that keeps data in the right place.
+---
+
 # Combine ZFS with other filesystems using mergerfs
 
-The purpose of this post is to expand upon a concept I first introduced during the [Perfect Media Server - 2019 Edition](https://blog.linuxserver.io/2019/07/16/perfect-media-server-2019/). We'll cover why you might want to consider this approach in first place, how to layout your disks and discuss how this will provide you the ultimate flexibility if you don't want to fully commit to ZFS.
+The purpose of this post is to expand upon a concept I first introduced during the [Perfect Media Server - 2019 Edition](https://www.linuxserver.io/blog/2019-07-16-perfect-media-server-2019). We'll cover why you might want to consider this approach in first place, how to layout your disks and discuss how this will provide you the ultimate flexibility if you don't want to fully commit to ZFS.
 
 !!! info
     This post was originally published at [blog.ktz.me](https://blog.ktz.me/combining-zfs-with-other-filesystems-using-mergerfs/).
@@ -66,7 +70,7 @@ As you can see we now have data spread across multiple filesystems or physical d
 
 ## mergerfs policies
 
-Use of the correct [create policy](https://github.com/trapexit/mergerfs#policy-descriptions) (the default of epmfs should suffice) in mergerfs is important to maintain this set up. When you create a new file mergerfs will look for an existing path with most free space (`epmfs`) and then create the file there. In this way we can maintain the logical separation we've created keeping some data on ZFS and other data on our JBOD 'array'.
+Use of the correct [create policy](https://trapexit.github.io/mergerfs/latest/config/functions_categories_policies/#policies) (the default of epmfs should suffice) in mergerfs is important to maintain this set up. When you create a new file mergerfs will look for an existing path with most free space (`epmfs`) and then create the file there. In this way we can maintain the logical separation we've created keeping some data on ZFS and other data on our JBOD 'array'.
 
 !!! info
 

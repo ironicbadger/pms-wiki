@@ -1,4 +1,5 @@
 ---
+description: Find the NixOS settings Alex used to enable Intel Quick Sync on a Supermicro X13SAE-F with a Core i5-13600K.
 title: Quicksync on NixOS
 date: 2025-02-22
 authors: [ironicbadger]

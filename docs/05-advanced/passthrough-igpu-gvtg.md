@@ -1,3 +1,7 @@
+---
+description: Follow an Intel GVT-g setup on Proxmox to share integrated graphics with a VM for Plex transcoding and Blue Iris video decoding.
+---
+
 # Passthrough Intel iGPU with GVT-g to a VM and use Quick Sync with Plex in docker on Proxmox
 
 PCIe passthrough is a technology that permits Virtual Machines direct access to the underlying hardware of a system. Want to play video games in a VM? Passthrough the GPU. Want to run OPNsense in a VM? Passthrough a dedicated NIC card.
@@ -17,13 +21,13 @@ What if you want to run Plex in a VM and take advantage of hardware accelerated 
 
 Passing through an entire GPU is very useful for specific tasks but isn't a very efficient use of resources. Wouldn't it be nice if we could slice up 1 GPU and use it with multiple VMs at once?
 
-That is precisely what [GVT-g](https://wiki.archlinux.org/index.php/Intel_GVT-g) permits us to do!
+That is precisely what [GVT-g](https://wiki.archlinux.org/title/Intel_GVT-g) permits us to do!
 
 Take the iGPU and give a VM, or multiple VMs, a slice of that graphics chip to do with whatever it wants. In our case, we'll use the Quick Sync portion of the iGPU to transcode Plex H264 streams in one VM and Blue Iris streams in another.
 
 <p align="center">
 <figure markdown>
-<iframe width="740" height="415" src="https://www.youtube.com/embed/IXUS1W7Ifys" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" width="740" height="415" src="https://www.youtube.com/embed/IXUS1W7Ifys" title="Intel integrated graphics passthrough" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <figcaption>If you're not convinced yet, take a look this video from Wendell who explains in a lot of detail why this technology is so cool!</figcaption>
 </figure>
 </p>
@@ -44,7 +48,7 @@ On top of that, Quick Sync can handle in excess of 20 1080p streams and about 5 
 
 <p align="center">
 <figure markdown>
-<iframe src="https://player.fireside.fm/v2/dUlrHQih+zIXDaNZP?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="Power usage podcast episode" src="https://player.fireside.fm/v2/dUlrHQih+zIXDaNZP?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
 <figcaption>Full details in episode 34 of Self-Hosted.</figcaption>
 </figure>
 </p>
@@ -57,7 +61,7 @@ For reference my hardware is detailed in [Alex's PMS Example Build](../01-overvi
 
 <p align="center">
 <figure markdown>
-<iframe src="https://player.fireside.fm/v2/RUkczH-V+9ZRzR3sB?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="PCI passthrough podcast episode" src="https://player.fireside.fm/v2/RUkczH-V+9ZRzR3sB?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
 <figcaption>I joined an episode of Linux Unplugged where we went into full details on passthrough.</figcaption>
 </figure>
 </p>
@@ -171,7 +175,7 @@ The power of Quick Sync is very impressive for the amount of energy it consumes.
 
 <p align="center">
 <figure markdown>
-<iframe width="740" height="415" src="https://www.youtube.com/embed/Yl1twPPmEgc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" width="740" height="415" src="https://www.youtube.com/embed/Yl1twPPmEgc" title="Control four systems with PiKVM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 <figcaption>Control up to 4 systems from a single Raspberry Pi with PiKVM</figcaption>
 </figure>
 </p>

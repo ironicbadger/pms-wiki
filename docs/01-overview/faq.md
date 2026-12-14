@@ -1,14 +1,12 @@
 ---
-description: Some of the most commonly asked questions about building a media server.
+description: Can you reuse existing disks, run your NAS in a VM or mix hard drives? Get answers on migration, storage performance and media server hardware.
 ---
 
-Here are some of the most commonly asked questions about building a media server.
+# Home media server FAQs
 
 ## Can I migrate existing data from another NAS software?
 
-Yes.
-
-[mergerfs](../02-tech-stack/mergerfs.md) makes this really easy, even if your data disks already have data on them. The only caveat is that each disk must already be formatted with its own filesystem - no pre-filled striped storage (RAID, ZFS, etc).
+Yes, if each disk has its own independently readable filesystem. [mergerfs](../02-tech-stack/mergerfs.md) can pool those disks with the files already in place. If your data spans a striped array, plan a separate migration before repurposing its drives.
 
 ## Should I run PMS on the host directly, or as a VM?
 

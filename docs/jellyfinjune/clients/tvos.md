@@ -1,107 +1,113 @@
+---
+description: Compare Jellyfin clients for Apple TV by price, features and reported support for video codecs, HDR, audio and subtitles.
+---
+
 # Jellyfin tvOS client buyer's guide
 
-!!! info "Last updated: 2026-07-09"
-    Codec support below is based on App Store listings and project documentation on a best effort basis. Prices are US App Store prices where listed. If you spot a mistake, please open a PR!
+Which Jellyfin client should you use on Apple TV? Start with [Swiftfin](#swiftfin) for the official app, [Infuse](#infuse) for a mixed library, or [Neptune](#neptune) for detailed control over HDR and audio. If you have Blu-ray rips, check [Dolby Vision profiles](#video-and-hdr-support) and [audio output](#audio-and-subtitle-support) before buying.
 
-This guide covers the tvOS clients reviewed in [JellyfinJune Episode 4](https://perfectmediaserver.com/jellyfinjune/e04/), plus VidHub as a later research-only addition that was not tested in the episode.
+!!! info "Public information checked 14 December 2026"
+    The versions and prices below come from US App Store listings. Apple TV listings take priority over shared Apple listings. Features can depend on the device, player, subscription and server settings. The [episode](../e04.md) describes earlier builds. This update reviews documentation and release notes, without new playback tests. VidHub was added after the episode.
 
 ## Legend
 
 <div class="pill-legend">
-<div><span class="guide-pill codec-exact">Exact codecs</span><span>Concrete containers, codecs, subtitles, or HDR formats.</span></div>
-<div><span class="guide-pill codec-partial">Partial codecs</span><span>Headline formats, but no full table.</span></div>
+<div><span class="guide-pill codec-exact">Detailed list</span><span>Names specific formats across several categories.</span></div>
+<div><span class="guide-pill codec-partial">Partial list</span><span>Headline formats, but no full table.</span></div>
 <div><span class="guide-pill codec-broad">Broad claim</span><span>Broad player support claim without an inventory.</span></div>
 <div><span class="guide-pill codec-unknown">Unknown</span><span>No public codec list found.</span></div>
-<div><span class="guide-pill type-native">Native</span><span>Jellyfin-focused app.</span></div>
+<div><span class="guide-pill type-native">Jellyfin-first</span><span>Focused on a Jellyfin server.</span></div>
 <div><span class="guide-pill type-aggregator">Aggregator</span><span>Multi-source player that can connect to Jellyfin.</span></div>
 </div>
 
 ## Capability grid
 
-| Client | Best for | Type | Codec source | Notable features | Price |
+Scroll sideways to compare features and prices. Select a client name to jump to its notes.
+
+| Client | Best for | Type | Format detail | Notable features | Price |
 | --- | --- | --- | --- | --- | --- |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/swiftfin.jpg" alt=""> [Swiftfin](#swiftfin) | Official baseline | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-exact">Exact codecs</span> | Live TV, recordings | Free |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/infuse.jpg" alt=""> [Infuse](#infuse) | Maximum format compatibility | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Exact codecs</span> | Plex, Emby, Jellyfin, NAS, cloud, Trakt | Free + Pro |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/vidhub.jpg" alt=""> [VidHub](#vidhub) | Budget Infuse alternative | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial codecs</span> | SMB, WebDAV, cloud, Plex, Emby, Jellyfin | Free + VIP |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/neptune.png" alt=""> [Neptune](#neptune) | Polished Jellyfin UI | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-exact">Exact codecs</span> | Seerr, AI search, profiles | Free base, paid planned |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/zuno.jpg" alt=""> [Zuno](#zuno) | Plex/Jellyfin beta | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-partial">Partial codecs</span> | Seerr and Trakt seen in episode | TestFlight beta |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/jellysee.jpg" alt=""> [JellySee](#jellysee) | Seerr plus music | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-exact">Exact codecs</span> | Seerr, music, PiP, trickplay | Paid app |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/jellytv.jpg" alt=""> [JellyTV](#jellytv) | Request/admin extras | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-broad">Broad claim</span> | Seerr, Live TV, downloads | Free + Plus |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/moonfin.jpg" alt=""> [Moonfin](#moonfin) | Full-featured Jellyfin/Emby | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-exact">Exact codecs</span> | Music, books, Live TV/DVR, Seerr | Free |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/senplayer.jpg" alt=""> [SenPlayer](#senplayer) | Local files and IPTV | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Exact codecs</span> | NAS, cloud, IPTV, Trakt | Free + Pro |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/plezy.jpg" alt=""> [Plezy](#plezy) | Paid no-subscription playback | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-partial">Partial codecs</span> | Live TV, profiles, discovery | Paid app |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/reefy.jpg" alt=""> [Reefy](#reefy) | tvOS-only Swiftfin fork | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-broad">Broad claim</span> | VLC player, Live TV planned | Paid app |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/techdad.jpg" alt=""> [TechDad Player](#techdad-player) | Lightweight playback | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial codecs</span> | Emby, Jellyfin, local files | Free, subscription observed |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/streamyfin.jpg" alt=""> [Streamyfin](#streamyfin) | Open-source Jellyfin video | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-broad">Broad claim</span> | Downloads, plugin settings, Seerr | Free |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/stingray.jpg" alt=""> [Stingray](#stingray) | Native track controls | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-partial">Partial codecs</span> | Quality/audio/subtitle controls | Free |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/oopsplayer.jpg" alt=""> [OopsPlayer](#oopsplayer) | Many source types | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial codecs</span> | SMB, WebDAV, cloud, IPTV | Free + Pro |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/liquidfin.jpg" alt=""> [LiquidFin](#liquidfin) | Music, books, admin extras | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-partial">Partial codecs</span> | Music, audiobooks, Live TV, Jellyseerr | Free + premium |
-| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/nostalgex.jpg" alt=""> [Nostalgex](#nostalgex) | Channel-surfing your library | <span class="guide-pill type-native">Native</span> | <span class="guide-pill codec-partial">Partial codecs</span> | EPG-style channels | Free |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/swiftfin.jpg" alt=""> [Swiftfin](#swiftfin) | Official baseline | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-exact">Detailed list</span> | Live TV, recordings | Free |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/infuse.jpg" alt=""> [Infuse](#infuse) | Mixed media libraries | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Detailed list</span> | Plex, Emby, Jellyfin, NAS, cloud, Trakt | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/vidhub.jpg" alt=""> [VidHub](#vidhub) | Budget Infuse alternative | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial list</span> | SMB, WebDAV, cloud, Plex, Emby, Jellyfin | Free + VIP |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/neptune.png" alt=""> [Neptune](#neptune) | HDR and audio controls | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Detailed list</span> | Trident, Seerr, profiles | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/zuno.jpg" alt=""> [Zuno](#zuno) | Multi-server playback | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Detailed list</span> | Plex, Jellyfin, Emby, SMB | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/jellysee.jpg" alt=""> [JellySee](#jellysee) | Seerr plus music | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-exact">Detailed list</span> | Seerr, music, PiP, trickplay | $9.99 |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/jellytv.jpg" alt=""> [JellyTV](#jellytv) | Request/admin extras | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-exact">Detailed list</span> | Seerr, Live TV, downloads | Free + Plus |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/moonfin.jpg" alt=""> [Moonfin](#moonfin) | Jellyfin and Emby libraries | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Detailed list</span> | Music, books, Live TV/DVR, Seerr | Free |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/senplayer.jpg" alt=""> [SenPlayer](#senplayer) | Local files and IPTV | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial list</span> | NAS, cloud, IPTV, Trakt | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/plezy.jpg" alt=""> [Plezy](#plezy) | Plex, Jellyfin and Emby | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-exact">Detailed list</span> | Live TV, profiles, discovery | $5.99 |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/reefy.jpg" alt=""> [Reefy](#reefy) | tvOS-only Swiftfin fork | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-broad">Broad claim</span> | VLC, surround downmix | $1.99 |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/techdad.jpg" alt=""> [TechDad Player](#techdad-player) | Lightweight playback | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial list</span> | Emby, Jellyfin, local files | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/streamyfin.jpg" alt=""> [Streamyfin](#streamyfin) | Open-source Jellyfin video | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-broad">Broad claim</span> | Downloads, plugin settings, Seerr | Free |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/stingray.jpg" alt=""> [Stingray](#stingray) | Native track controls | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-partial">Partial list</span> | Quality/audio/subtitle controls | Free + extras |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/oopsplayer.jpg" alt=""> [OopsPlayer](#oopsplayer) | Many source types | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial list</span> | SMB, WebDAV, cloud, IPTV | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/liquidfin.jpg" alt=""> [LiquidFin](#liquidfin) | Music, books, admin extras | <span class="guide-pill type-native">Jellyfin-first</span> | <span class="guide-pill codec-partial">Partial list</span> | Music, audiobooks, Live TV, Jellyseerr | Free + Pro |
+| <img class="mini-client-logo" src="/images/jellyfinjune/clients/tvos/nostalgex.jpg" alt=""> [Nostalgex](#nostalgex) | Channel-surfing your library | <span class="guide-pill type-aggregator">Aggregator</span> | <span class="guide-pill codec-partial">Partial list</span> | EPG-style channels | Free + extras |
 
 ## Advanced playback matrix
 
-These tables break out codec-adjacent features that matter for real Apple TV playback. They are based on public app/project claims plus explicit developer confirmations where noted, not hands-on verification.
+The tables cover **playback**, including remuxing (changing the container) and local decoding. A tick does not guarantee direct play, hardware acceleration or an unchanged signal at your receiver. Select a client name for its sources and player-specific limits.
 
-+ <span class="support-mark support-yes">✓</span> means support listed publicly
-+ <span class="support-mark support-unclear">?</span> means a broad player claim or caveated support
-+ <span class="support-mark support-no">–</span> means not listed publicly or is not verified
-+ Dolby Vision entries mean Dolby Vision/profile claims, not proof of Dolby licensing
+- <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> A listing, release note or playback guide names the format.
+- <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> Conditional, indirect or older evidence. Check the client notes.
+- <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> No specific evidence found. Support is unknown.
 
 ### Video and HDR support
 
-!!! info
-    This website is open-source. If you spot a mistake below, open an issue or PR (via repo link in top right) and we'll fix it.
+Dolby Vision Profile 7 is common on UHD Blu-ray rips. [Neptune](#neptune) and [Moonfin](#moonfin) describe converting it during playback. [Swiftfin](#swiftfin) documents a fallback for Profile 7.6. These paths can produce different pictures from the same file.
 
 | Client | HEVC | AV1 | VP9 | MKV | HDR10+ | HLG | Dolby Vision | DV profiles |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | --- |
-| [Swiftfin](#swiftfin) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-unclear">?</span> | Caveated |
-| [Infuse](#infuse) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [VidHub](#vidhub) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [Neptune](#neptune) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | P5, P7, P8 |
-| [Zuno](#zuno) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | Unspecified |
-| [JellySee](#jellysee) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | P5, P7, P8.1, P8.4 |
-| [JellyTV](#jellytv) | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [Moonfin](#moonfin) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | P7 |
-| [SenPlayer](#senplayer) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [Plezy](#plezy) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | P5, P7, P8.1, P8.4 |
-| [Reefy](#reefy) | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [TechDad Player](#techdad-player) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [Streamyfin](#streamyfin) | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> |
-| [Stingray](#stingray) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | DOVI range claim |
-| [OopsPlayer](#oopsplayer) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | P5 |
-| [LiquidFin](#liquidfin) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [Nostalgex](#nostalgex) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
+| [Swiftfin](#swiftfin) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P5, P8.1, P8.4 |
+| [Infuse](#infuse) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P5, P8 |
+| [VidHub](#vidhub) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | – |
+| [Neptune](#neptune) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P5, P7 converted, P8 |
+| [Zuno](#zuno) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | – |
+| [JellySee](#jellysee) | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P7 |
+| [JellyTV](#jellytv) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P7 remux, P8 |
+| [Moonfin](#moonfin) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P7 to P8.1 |
+| [SenPlayer](#senplayer) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | – |
+| [Plezy](#plezy) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P8 |
+| [Reefy](#reefy) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – |
+| [TechDad Player](#techdad-player) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | – |
+| [Streamyfin](#streamyfin) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – |
+| [Stingray](#stingray) | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | – |
+| [OopsPlayer](#oopsplayer) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P5, P7 (Pro) |
+| [LiquidFin](#liquidfin) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – |
+| [Nostalgex](#nostalgex) | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | P5 |
 
 ### Audio and subtitle support
 
-| Client | AC3 | EAC3 | Atmos | TrueHD | DTS | DTS-HD | Passthrough | ASS/SSA | PGS |
+**Playing TrueHD and passing it through are different.** A client can decode the soundtrack to multichannel PCM while losing Atmos height information. For example, [Infuse](#infuse) documents Atmos with E-AC3, and [Neptune](#neptune) describes 7.1 decoding for TrueHD Atmos. The receiver output column gives the specific claim or limitation where available.
+
+| Client | AC3 | EAC3 | Atmos | TrueHD | DTS | DTS-HD | Receiver output | ASS/SSA | PGS |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| [Swiftfin](#swiftfin) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> |
-| [Infuse](#infuse) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> |
-| [VidHub](#vidhub) | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> |
-| [Neptune](#neptune) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> |
-| [Zuno](#zuno) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> |
-| [JellySee](#jellysee) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> |
-| [JellyTV](#jellytv) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [Moonfin](#moonfin) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [SenPlayer](#senplayer) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [Plezy](#plezy) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> |
-| [Reefy](#reefy) | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [TechDad Player](#techdad-player) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> |
-| [Streamyfin](#streamyfin) | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-unclear">?</span> | <span class="support-mark support-unclear">?</span> |
-| [Stingray](#stingray) | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [OopsPlayer](#oopsplayer) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-yes">✓</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [LiquidFin](#liquidfin) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
-| [Nostalgex](#nostalgex) | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> | <span class="support-mark support-no">–</span> |
+| [Swiftfin](#swiftfin) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | – | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [Infuse](#infuse) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | E-AC3 Atmos, PCM | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [VidHub](#vidhub) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | Atmos claimed | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [Neptune](#neptune) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | E-AC3 Atmos, 7.1 PCM | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [Zuno](#zuno) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | Atmos, compatible setups | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [JellySee](#jellysee) | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | 7.1.4 or lossless audio | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [JellyTV](#jellytv) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | E-AC3 conversion | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [Moonfin](#moonfin) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | TrueHD/DTS via PCM | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
+| [SenPlayer](#senplayer) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | Atmos claimed | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [Plezy](#plezy) | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | TrueHD passthrough claimed | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [Reefy](#reefy) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | Surround passthrough claimed | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
+| [TechDad Player](#techdad-player) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | – | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
+| [Streamyfin](#streamyfin) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
+| [Stingray](#stingray) | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
+| [OopsPlayer](#oopsplayer) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-unclear" role="img" aria-label="Conditional or indirect evidence" title="Conditional or indirect evidence">?</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> | <span class="support-mark support-yes" role="img" aria-label="Documented" title="Documented">✓</span> |
+| [LiquidFin](#liquidfin) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
+| [Nostalgex](#nostalgex) | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | – | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> | <span class="support-mark support-no" role="img" aria-label="Unverified" title="Unverified">–</span> |
 
 ## Client notes
 
-<h2 id="swiftfin" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/swiftfin.jpg" alt=""> Swiftfin</h2>
+### ![](../../images/jellyfinjune/clients/tvos/swiftfin.jpg)Swiftfin
 <p class="client-summary">Official Jellyfin companion app and the baseline native tvOS client. Best treated as the reference Jellyfin-first player, with Live TV and recording support but fewer library surfaces than some newer competitors.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; no IAP section found.</span>
-<span><strong>Version checked:</strong> App Store 1.4.1, released 2026-01-13.</span>
+<span><strong>Price:</strong> Free.</span>
+<span><strong>Version checked:</strong> App Store 1.7.1, released 2026-11-16.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -114,17 +120,17 @@ These tables break out codec-adjacent features that matter for real Apple TV pla
 </div>
 
 ??? info "Published codec details"
-    Swiftfin documents two players: Swiftfin/VLCKit and Native/AVPlayer. The VLCKit path lists containers such as AVI, FLV, M4V, MKV, MOV, MP4, MPEG-TS, TS, 3G2, 3GP, and WebM; video codecs including AV1 with hardware caveats, H.264, H.265/HEVC, MPEG-1/2/4, VC-1, VP8, VP9, ProRes, and WMV variants; audio including AAC, AC3, ALAC, DTS, EAC3, FLAC, MP3, Opus, PCM, Vorbis, WMA, and others; subtitles including ASS, DVBSub, DVDSub, PGS, SSA, SRT, TTML, VTT, and others; HDR support including HDR10, HLG, and several Dolby Vision/HDR10+ caveated paths.
+    Swiftfin 1.7.1 defaults to MPV. It can play MKV, VP9, DTS, DTS-HD, TrueHD, ASS and embedded PGS. AVPlayer has a narrower format list. AV1 depends on device capability and is disabled by default on older devices. Both players handle HEVC, AC3, EAC3 and HLG. HDR10+ falls back to HDR10. For Dolby Vision Profile 7.6, MPV requests tone mapping and AVPlayer uses the base layer. With native Dolby Vision in MPV, styled or image subtitles require server burn-in.
 
-Sources: [App Store](https://apps.apple.com/us/app/swiftfin/id1604098728), [Swiftfin playback docs](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/players.md)
+Sources: [App Store](https://apps.apple.com/us/app/swiftfin/id1604098728?platform=tv), [Swiftfin 1.7.1 player matrix](https://github.com/jellyfin/Swiftfin/blob/1.7.1/Documentation/players.md)
 {: .client-source-list }
 
-<h2 id="infuse" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/infuse.jpg" alt=""> Infuse</h2>
+### ![](../../images/jellyfinjune/clients/tvos/infuse.jpg)Infuse
 <p class="client-summary">Polished multi-source player focused on broad direct-play compatibility across NAS, cloud, Plex, Emby, Jellyfin, and local libraries. It is an aggregator rather than a Jellyfin-native workflow, so Jellyfin-specific extras are secondary.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; Infuse Pro IAPs list monthly $1.99, yearly $16.99, and lifetime $99.99.</span>
-<span><strong>Version checked:</strong> App Store 8.4.7, released 2026-06-16.</span>
+<span><strong>Price:</strong> Free download. Pro costs $1.99 monthly, $16.99 yearly or $99.99 for lifetime access.</span>
+<span><strong>Version checked:</strong> App Store 8.5.12, released 2026-12-07.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -137,17 +143,17 @@ Sources: [App Store](https://apps.apple.com/us/app/swiftfin/id1604098728), [Swif
 </div>
 
 ??? info "Published codec details"
-    App Store lists video/container support for 33GP, AVI, AV1, ASF, BDMV, DIVX, DVDMEDIA, DVR-MS, FLV, H.264/AVC, H.265/HEVC, ISO/IMG, M4V, MKV, MOV, MP4, MPEG, MTS/M2TS, MXF, OGM, OGV, RMVB, TS, VC1, VIDEO_TS, VOB, VP9, WEBM, WMV, and WTV. Audio includes AAC, AC3/E-AC3, Dolby TrueHD, DTS, DTS-HD MA, FLAC, MP3, OGG, PCM, and WMA. Subtitles include DVB, DVDSUB, MicroDVD, MPL2, PGS, SMI, SSA/ASS, SRT, SUB, SUP, Timed Text, TXT, VobSub, VTT, and XSUB. HDR claims include HDR, HDR10+, and Dolby Vision.
+    Infuse lists MKV, HEVC, AV1, VP9, HDR10+, Dolby Vision, ASS/SSA and PGS. Firecore’s release notes also cover HLG and Dolby Vision Profiles 5 and 8. Infuse decodes TrueHD and DTS-HD MA to LPCM. Its Apple TV audio guide specifies E-AC3 for Atmos. A TrueHD Atmos file can play without delivering its height effects.
 
-Sources: [App Store](https://apps.apple.com/us/app/infuse/id1136220934)
+Sources: [App Store](https://apps.apple.com/us/app/infuse/id1136220934?platform=tv), [Firecore audio guide](https://support.firecore.com/hc/en-us/articles/217735707-Audio-Options-Capabilities), [release notes](https://firecore.com/releases)
 {: .client-source-list }
 
-<h2 id="vidhub" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/vidhub.jpg" alt=""> VidHub</h2>
+### ![](../../images/jellyfinjune/clients/tvos/vidhub.jpg)VidHub
 <p class="client-summary">Multi-source Apple ecosystem player that can connect directly to Jellyfin, Plex, Emby, SMB/WebDAV/NAS, and several cloud drives. It looks like a legitimate budget Infuse alternative on paper, but it was not tested in the JellyfinJune tvOS episode.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; VIP IAPs list monthly $1.49, yearly $9.99, lifetime $15.99/$31.99, and platform-specific lifetime tiers including Apple TV-only $14.99/$29.99.</span>
-<span><strong>Version checked:</strong> App Store 3.0.1, released 2026-07-09.</span>
+<span><strong>Price:</strong> Free download. VIP lists $1.49 monthly, $9.99 yearly or $25.99 lifetime. Apple TV alone has a $14.99 lifetime option.</span>
+<span><strong>Version checked:</strong> App Store 3.0.7, released 2026-12-03.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -160,17 +166,17 @@ Sources: [App Store](https://apps.apple.com/us/app/infuse/id1136220934)
 </div>
 
 ??? info "Published codec details"
-    App Store and VidHub docs list containers/formats including MKV, AVI, MP4, MOV, RMVB/RM, WEBM, WMV, and MPEG, plus HD/4K/HDR and Dolby Vision claims. Subtitle support includes embedded subtitles and external SRT, SSA, ASS, and SUB, while current release notes mention secondary subtitles, PGS subtitle fixes, Dolby Atmos support, DDP 2.0 Atmos-tagging fixes, ISO playback fixes, SMB guest login, SMB speed improvements, and Plex-related fixes. I did not find a full public video codec table, audio codec table, or Dolby Vision profile list.
+    VidHub lists MKV, AVI, MP4, MOV, WebM and other containers. The developer documents HDR and Dolby Vision. Release notes mention Atmos passthrough, Dolby Digital Plus labelling and PGS fixes. The listing includes SSA subtitles. The specific video codecs and Dolby Vision profiles are unclear.
 
-Sources: [App Store](https://apps.apple.com/us/app/vidhub-video-library-player/id1659622164), [VidHub docs](https://vidhub.okaapps.com/what-does-vidhub-do/), [Oka Apps product page](https://okaapps.com/product/1659622164)
+Sources: [App Store](https://apps.apple.com/us/app/vidhub-video-library-player/id1659622164?platform=tv), [VidHub docs](https://vidhub.okaapps.com/what-does-vidhub-do/), [Oka Apps product page](https://okaapps.com/product/1659622164)
 {: .client-source-list }
 
-<h2 id="neptune" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/neptune.png" alt=""> Neptune</h2>
-<p class="client-summary">Jellyfin-first beta client with a premium-feeling interface, Seerr, profiles, AI search, and the Trident playback engine. Current public status is still beta, with a freemium model announced for licensed premium features.</p>
+### ![](../../images/jellyfinjune/clients/tvos/neptune.png)Neptune
+<p class="client-summary">Neptune uses the Trident player and supports Jellyfin, Emby, Plex and Silo. It includes Seerr integration, profile controls and optional AI search.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free TestFlight beta; announced premium pricing is monthly $1.99, yearly $16.99, and lifetime $129.99.</span>
-<span><strong>Version checked:</strong> Version 0.1.6, Build 135, published 2026-06-13.</span>
+<span><strong>Price:</strong> Free download. Pro costs $1.99 monthly, $16.99 yearly or $129.99 for lifetime access.</span>
+<span><strong>Version checked:</strong> App Store 1.5.1, released 2026-12-07.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -178,45 +184,45 @@ Sources: [App Store](https://apps.apple.com/us/app/vidhub-video-library-player/i
 **Good fit:** You want a polished Jellyfin UI with AI search, Seerr, and profiles.
 </div>
 <div markdown>
-**Watch outs:** The exact codec list came via developer confirmation rather than a public compatibility table; the tested beta still had rough edges.
+**Watch outs:** TrueHD Atmos is decoded to 7.1. For Atmos height effects, check the E-AC3 audio track and receiver settings.
 </div>
 </div>
 
 ??? info "Published codec details"
-    Developer confirmation received 2026-06-27 lists containers MKV, WebM, MP4/M4V, MOV, MPEG-TS, AVI, and FLV. Video codecs listed are H.264/AVC, H.265/HEVC, VP9, AV1, MPEG-4, MPEG-2, VP8, and ProRes. HDR formats listed are HDR10, HDR10+, HLG, and Dolby Vision profiles 5, 7, and 8. Audio codecs listed are AAC, AC3, E-AC3/DD+, DTS, DTS-HD MA, TrueHD, FLAC, Opus, MP3, and PCM. Subtitle formats listed are text subtitles including SRT, VTT, ASS, SSA, TTML, SUB, and SMI, plus image subtitles including PGS, DVD Sub, and DVB Sub.
+    Trident supports MKV, HEVC, VP9 and AV1. Neptune recommends 1080p as the reliable software AV1 target on Apple TV. It documents HDR10+, HLG and Dolby Vision Profiles 5 and 8, plus conversion of single-track Profile 7. Audio options include AC3, E-AC3, TrueHD, DTS and DTS-HD MA. E-AC3 Atmos can pass through to compatible equipment. TrueHD Atmos becomes lossless 7.1 without the object metadata. Styled ASS/SSA and image-based PGS subtitles are supported.
 
-Sources: [Project page](https://neptuneplayer.com/), [Newsroom](https://news.neptuneplayer.com/), [TestFlight](https://testflight.apple.com/join/HcdyHvES), developer confirmation 2026-06-27
+Sources: [App Store](https://apps.apple.com/us/app/neptune-media-player/id6756797773?platform=tv), [Trident codecs](https://docs.neptuneplayer.com/playback/trident-player/codecs), [HDR](https://docs.neptuneplayer.com/playback/trident-player/hdr), [audio](https://docs.neptuneplayer.com/playback/trident-player/audio), [subtitles](https://docs.neptuneplayer.com/playback/trident-player/subtitles)
 {: .client-source-list }
 
-<h2 id="zuno" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/zuno.jpg" alt=""> Zuno</h2>
-<p class="client-summary">Early Plex/Jellyfin TestFlight client with a custom player engine, Seerr, Trakt, and strong direct-play claims. Treat it as an in-flight beta because the available codec data is still broad marketing/TestFlight copy rather than a full compatibility table.</p>
+### ![](../../images/jellyfinjune/clients/tvos/zuno.jpg)Zuno
+<p class="client-summary">Zuno connects to Plex, Jellyfin, Emby and network shares. The released Apple TV app has its own playback engine, managed profiles and a playback statistics overlay.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> TestFlight beta; no public App Store price or paid tier found.</span>
-<span><strong>Version checked:</strong> Public TestFlight page checked; build/version not exposed.</span>
+<span><strong>Price:</strong> Free download. Standard Pro options include $1.99 monthly, $14.99 yearly and $99.99 lifetime.</span>
+<span><strong>Version checked:</strong> App Store 2026.11.6, released 2026-12-01.</span>
 </div>
 
 <div class="client-note-grid" markdown>
 <div markdown>
-**Good fit:** You want to track a new Plex/Jellyfin beta with Seerr and Trakt signals.
+**Good fit:** You want a single player for several servers and a way to check whether a file is playing directly.
 </div>
 <div markdown>
-**Watch outs:** Zuno names several headline formats, but still does not publish a full container/audio/subtitle compatibility table.
+**Watch outs:** Software decoding and server transcoding are both possible. Check Stats for Nerds to see which path your file uses.
 </div>
 </div>
 
 ??? info "Published codec details"
-    The public TestFlight page describes a custom player engine with direct play for "nearly every codec", including 4K HDR, HDR10+, and HEVC, plus software-optimized AV1 decoding and native adaptive frame-rate/high-fidelity audio support. A developer Reddit post describes custom playback with 4K HDR, "Enhanced HDR", Spatial Audio, and heavy subtitles. I did not find a full public container/audio/subtitle compatibility table or named Dolby Vision profile list.
+    The Apple TV guide lists HEVC, AV1, VP9, HDR10+ and Dolby Vision. Zuno can use software decoding when hardware acceleration is unavailable. The format guide lists MKV, AC3, E-AC3 and Atmos, and the subtitle guide covers ASS/SSA and PGS. The Apple TV table leaves specific Dolby Vision profiles and lossless bitstream formats unspecified. A server transcode can drop advanced HDR and immersive audio.
 
-Sources: [TestFlight](https://testflight.apple.com/join/D9QKAMMF), [developer Reddit post](https://www.reddit.com/r/appletv/comments/1t7bgh8/introducing_zuno_a_premium_native_client_for_plex/)
+Sources: [App Store](https://apps.apple.com/us/app/zuno-media-player/id6759619793?platform=tv), [Apple TV formats](https://www.docs.zunoplayer.app/reference/apple-tv-formats/), [codec guide](https://www.docs.zunoplayer.app/reference/supported-formats/), [subtitles](https://www.docs.zunoplayer.app/using-zuno/subtitles/)
 {: .client-source-list }
 
-<h2 id="jellysee" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/jellysee.jpg" alt=""> JellySee</h2>
-<p class="client-summary">Paid Jellyfin plus Seerr app with unusually explicit codec documentation plus music, PiP, trickplay, and request features. The feature list is strong on paper; episode notes still need a retest because playback struggled.</p>
+### ![](../../images/jellyfinjune/clients/tvos/jellysee.jpg)JellySee
+<p class="client-summary">JellySee combines Jellyfin and Seerr with music, Live TV and picture in picture. Its current Apple TV player can open MKV files on the device.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> $8.99 upfront; optional donation IAPs list $1, $5, $10, $15, $20, and $100.</span>
-<span><strong>Version checked:</strong> App Store 3.0.3, released 2026-06-25.</span>
+<span><strong>Price:</strong> $9.99 upfront with optional donations.</span>
+<span><strong>Version checked:</strong> App Store 4.2.0, released 2026-12-12.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -229,17 +235,17 @@ Sources: [TestFlight](https://testflight.apple.com/join/D9QKAMMF), [developer Re
 </div>
 
 ??? info "Published codec details"
-    Containers: MP4, M4V, and MOV direct play; MKV direct stream/remux; AVI limited. Video: MPEG4 limited, H.264, H.265, VP9. Dynamic range: SDR, HLG, HDR10+, Dolby Vision profiles 5, 7, 8.1, and 8.4. Audio up to 7.1: AAC, AC3, EAC3 + Atmos, ALAC, FLAC, Opus, Vorbis. Subtitles: PGS, WebVTT, SRT, ASS; DVD/VobSub via transcode.
+    On-Device Playback now handles MKV, Dolby Vision Profile 7, TrueHD, DTS, styled ASS and PGS on Apple TV. The listing also names HDR10, HLG and VobSub. Release notes describe a FLAC conversion path for TrueHD and DTS-HD MA. The app advertises 7.1.4 rendering on Atmos equipment. The July listing also named HEVC, VP9, HDR10+, AC3 and E-AC3 Atmos, but the current description does not repeat the full list.
 
-Sources: [App Store](https://apps.apple.com/us/app/jellysee/id6748783768)
+Sources: [App Store](https://apps.apple.com/us/app/jellysee/id6748783768?platform=tv)
 {: .client-source-list }
 
-<h2 id="jellytv" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/jellytv.jpg" alt=""> JellyTV</h2>
+### ![](../../images/jellyfinjune/clients/tvos/jellytv.jpg)JellyTV
 <p class="client-summary">Free native Jellyfin app with a modern Apple-style UI, Seerr request management, downloads, and optional JellyTV+ extras. Core playback is free; admin, customization, and integration features sit behind JellyTV+ or separate unlocks.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; IAP list includes JellyTV+ monthly $1.99/$3.99, yearly $14.99/$29.99, lifetime $19.99/$39.99, family lifetime $89.99, and admin tools $14.99.</span>
-<span><strong>Version checked:</strong> App Store 1.3.1, released 2026-06-13.</span>
+<span><strong>Price:</strong> Free download. JellyTV+ starts at $2.49 monthly or $17.99 yearly. A lifetime option lists $49.99 and admin tools list $14.99.</span>
+<span><strong>Version checked:</strong> App Store 1.3.20, released 2026-11-27.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -247,22 +253,22 @@ Sources: [App Store](https://apps.apple.com/us/app/jellysee/id6748783768)
 **Good fit:** You want a modern Apple-style Jellyfin UI with Seerr requests and optional admin extras.
 </div>
 <div markdown>
-**Watch outs:** Codec support is described broadly; the listing does not publish a format table.
+**Watch outs:** An AV1 playback fix mentions fallback routing. Check for transcoding with your own files.
 </div>
 </div>
 
 ??? info "Published codec details"
-    App Store claims high-quality video support, live streaming, and transcoding. Current release notes list JellyTV Remux, an optional experimental engine for compatible MKV files using a local Apple-friendly HLS/fMP4 stream. Older release notes mention HDR/Dolby Vision playback routing fixes and TrueHD/DTS audio routing to the JellyTV Engine. I did not find a full public codec/container table.
+    The release history describes HEVC and MKV playback, HDR10+ and Dolby Vision Profile 7 remuxing, Profile 8 preservation, HLG and PGS. It mentions TrueHD and DTS playback and local E-AC3 conversion. AV1 fixes include fallback routes. Remuxing can change the container or audio while leaving the video intact.
 
-Sources: [App Store](https://apps.apple.com/us/app/jellytv/id6752357290)
+Sources: [App Store](https://apps.apple.com/us/app/jellytv/id6752357290?platform=tv)
 {: .client-source-list }
 
-<h2 id="moonfin" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/moonfin.jpg" alt=""> Moonfin</h2>
-<p class="client-summary">Fast-moving cross-platform Jellyfin/Emby client with broad library coverage: video, music, books, Live TV/DVR, Seerr, and admin-style tooling. It currently reads like one of the most feature-complete Jellyfin-native candidates, with some UI roughness in the episode.</p>
+### ![](../../images/jellyfinjune/clients/tvos/moonfin.jpg)Moonfin
+<p class="client-summary">Fast-moving cross-platform Jellyfin/Emby client with broad library coverage: video, music, books, Live TV/DVR, Seerr, and admin-style tooling. It currently reads like one of the most feature-complete clients for Jellyfin, with some UI roughness in the episode.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; no IAP section found.</span>
-<span><strong>Version checked:</strong> App Store 2.2.0, released 2026-06-19.</span>
+<span><strong>Price:</strong> Free.</span>
+<span><strong>Version checked:</strong> App Store 3.1.1, released 2026-11-19.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -275,17 +281,17 @@ Sources: [App Store](https://apps.apple.com/us/app/jellytv/id6752357290)
 </div>
 
 ??? info "Published codec details"
-    Moonfin-Core lists video support for H.264, HEVC/H.265, VP8, VP9, AV1, MPEG-2, MPEG-4, and VC-1; audio support for AAC, MP3, FLAC, Opus, Vorbis, AC3, EAC3, DTS, TrueHD, PCM, and ALAC; containers MP4, MKV, WebM, AVI, MOV, TS/M2TS, and WMV/ASF; subtitles SRT, ASS/SSA, VTT/WebVTT, TTML, and SUB, with bitmap subtitle support on desktop. The project docs say Apple TV uses MPVKit and supports Dolby Vision Profile 7 direct play.
+    Apple TV uses AetherEngine. The project lists MKV, HEVC, VP9, AC3, EAC3, DTS, TrueHD and ASS/SSA. AV1 above 1080p can require an optional software setting. The player converts Dolby Vision Profile 7 to 8.1 in real time. Release notes mention Atmos and multichannel PCM for TrueHD and DTS-HD. The project’s general bitmap subtitle list explicitly mentions desktop, so PGS on tvOS remains unclear.
 
-Sources: [App Store](https://apps.apple.com/us/app/moonfin/id6761283970), [Moonfin-Core](https://github.com/Moonfin-Client/Moonfin-Core)
+Sources: [App Store](https://apps.apple.com/us/app/moonfin/id6761283970?platform=tv), [Moonfin playback and codecs](https://github.com/Moonfin-Client/Moonfin-Core/wiki/Playback-and-Codecs)
 {: .client-source-list }
 
-<h2 id="senplayer" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/senplayer.jpg" alt=""> SenPlayer</h2>
+### ![](../../images/jellyfinjune/clients/tvos/senplayer.jpg)SenPlayer
 <p class="client-summary">All-in-one media player for local files, NAS/cloud sources, IPTV, Plex/Emby/Jellyfin, and high-end playback formats. Jellyfin is one source among many, and some advanced playback/server features are Pro-gated.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; IAP list includes Lifetime Pro Apple TV $9.99, Suite $12.99, iPhone+iPad $9.99, Mac $9.99, and Suite upgrade $6.99.</span>
-<span><strong>Version checked:</strong> App Store 6.1.3, released 2026-06-24.</span>
+<span><strong>Price:</strong> Free download. Lifetime Pro lists $9.99 for Apple TV or $12.99 for the suite.</span>
+<span><strong>Version checked:</strong> App Store 6.3.5, released 2026-12-12.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -298,17 +304,17 @@ Sources: [App Store](https://apps.apple.com/us/app/moonfin/id6761283970), [Moonf
 </div>
 
 ??? info "Published codec details"
-    Video/container support includes MP4, MKV, VOB, BIK, DAT, TS, MTS, M2T, M2TS, MPG, MPEG, AVI, RMVB, FLV, SWF, WEBM, 3GP, MOV, ISO, and more. Audio includes MP3, FLAC, AAC, WMA, APE, M4A, WAV, DFF, and DSF. Image support includes JPEG, PNG, GIF, WEBP, BMP, and HEIC. The listing also claims 4K/8K, 120fps, HDR10, HDR10+, HLG, native Dolby Vision, and ASS subtitle handling. The reviewed App Store text does not name AC3, E-AC3, DTS, TrueHD, Atmos, or PGS.
+    SenPlayer lists MKV, MP4 and MOV. Release notes mention Dolby Vision, Atmos on TV, VP9 decoding, ASS fixes and PGS aspect ratios. Earlier materials named HDR10+ and HLG, but the current listing only specifies HDR broadly. No Dolby Vision profiles are listed.
 
 Sources: [App Store](https://apps.apple.com/us/app/senplayer-media-player/id6443975850)
 {: .client-source-list }
 
-<h2 id="plezy" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/plezy.jpg" alt=""> Plezy</h2>
-<p class="client-summary">Paid Plex/Jellyfin client positioned around a one-time purchase rather than subscriptions. Feature set centers on playback, profiles, and discovery with a less complete public codec table.</p>
+### ![](../../images/jellyfinjune/clients/tvos/plezy.jpg)Plezy
+<p class="client-summary">A paid player for Plex, Jellyfin and Emby with profiles, Live TV and playback controls.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> $5.99 upfront; no IAP section found.</span>
-<span><strong>Version checked:</strong> App Store 2.6.0, released 2026-06-11.</span>
+<span><strong>Price:</strong> $5.99 upfront with an optional $3.99 supporter purchase.</span>
+<span><strong>Version checked:</strong> App Store 2.26.0, released 2026-11-09.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -316,22 +322,22 @@ Sources: [App Store](https://apps.apple.com/us/app/senplayer-media-player/id6443
 **Good fit:** You want a paid Plex/Jellyfin client with profiles and no subscription claim in the listing.
 </div>
 <div markdown>
-**Watch outs:** Published codec detail names headline formats, not a full table.
+**Watch outs:** The app distinguishes spatial rendering on tvOS 26 from TrueHD passthrough to a compatible receiver.
 </div>
 </div>
 
 ??? info "Published codec details"
-    App Store claims wide codec support including HEVC, AV1, VP9, HDR playback, and advanced ASS/SSA subtitle rendering. It does not publish full container/audio/HDR tables.
+    The listing names HEVC, AV1, VP9, Dolby Vision and ASS/SSA. Release notes cover switching to HDR10+ on Apple TV, HLG fallback, Profile 8 decoding and PGS rendering. They also discuss Dolby Digital and Digital Plus, TrueHD passthrough, DTS and spatial rendering of TrueHD Atmos and DTS:X on tvOS 26. DTS-HD track identification alone does not establish lossless output. MKV was noted in the earlier review.
 
-Sources: [App Store](https://apps.apple.com/us/app/plezy-for-plex-jellyfin/id6754315964)
+Sources: [App Store](https://apps.apple.com/us/app/plezy-for-plex-jellyfin/id6754315964?platform=tv)
 {: .client-source-list }
 
-<h2 id="reefy" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/reefy.jpg" alt=""> Reefy</h2>
-<p class="client-summary">tvOS-only Swiftfin fork with VLC-based direct playback and a paid App Store model. It is narrowly focused on Apple TV Jellyfin use, with Live TV still listed as a future goal.</p>
+### ![](../../images/jellyfinjune/clients/tvos/reefy.jpg)Reefy
+<p class="client-summary">An Apple TV client derived from Swiftfin, with VLC playback and a one-time purchase.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> $9.99 upfront; no IAP section found.</span>
-<span><strong>Version checked:</strong> App Store 1.4.2, released 2026-06-16.</span>
+<span><strong>Price:</strong> $1.99 upfront.</span>
+<span><strong>Version checked:</strong> App Store 2.1, released 2026-09-30.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -339,22 +345,22 @@ Sources: [App Store](https://apps.apple.com/us/app/plezy-for-plex-jellyfin/id675
 **Good fit:** You want a tvOS-only Swiftfin fork with VLC-based playback.
 </div>
 <div markdown>
-**Watch outs:** Live TV is still a goal, and public codec detail is broad rather than exact.
+**Watch outs:** The listing does not identify the formats covered by its surround passthrough claim.
 </div>
 </div>
 
 ??? info "Published codec details"
-    App Store says Reefy uses a VLC-based player with broad codec support and surround passthrough. The GitHub README says it is a Swiftfin fork using VLC for direct playback. I did not find a full codec table.
+    Reefy uses VLC and advertises surround passthrough with stereo downmix. Its listing does not identify individual codecs or supported output formats. The capabilities of other VLC clients cannot establish what this app enables.
 
 Sources: [App Store](https://apps.apple.com/us/app/reefy-media-player/id6757623550), [GitHub](https://github.com/jmhunter83/reefy)
 {: .client-source-list }
 
-<h2 id="techdad-player" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/techdad.jpg" alt=""> TechDad Player</h2>
+### ![](../../images/jellyfinjune/clients/tvos/techdad.jpg)TechDad Player
 <p class="client-summary">Lightweight Jellyfin/Emby/local-file player with a small feature surface and App Store-listed paid unlock tiers. The episode found weak playback and scaling issues, so it needs a careful retest before recommending.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; IAP list includes Pro monthly $0.99, yearly $6.99, and lifetime $13.99.</span>
-<span><strong>Version checked:</strong> App Store 1.1.7, released 2026-04-09.</span>
+<span><strong>Price:</strong> Free download. Pro lists $0.99 monthly, $6.99 yearly or $13.99 lifetime.</span>
+<span><strong>Version checked:</strong> App Store 2.0.0, released 2026-07-16.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -367,17 +373,17 @@ Sources: [App Store](https://apps.apple.com/us/app/reefy-media-player/id67576235
 </div>
 
 ??? info "Published codec details"
-    App Store claims H.264, HEVC, AV1, MKV/MP4 containers, HDR, embedded tracks, embedded/external subtitles, and local MP4/MOV playback. Current App Store release notes also mention VP9 and ASS/SRT handling.
+    The listing names MKV, MP4, HEVC and AV1. Release notes add VP9, Dolby Vision, DTS, DTS-HD MA, TrueHD and multichannel Opus. The July review noted ASS handling. The current listing describes embedded and external subtitles without a full format list.
 
 Sources: [App Store](https://apps.apple.com/us/app/techdad-player/id6756520836)
 {: .client-source-list }
 
-<h2 id="streamyfin" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/streamyfin.jpg" alt=""> Streamyfin</h2>
-<p class="client-summary">Open-source Jellyfin video client built around the Streamyfin ecosystem and companion plugin settings. It is attractive if you value open development, but public docs still say music is not supported.</p>
+### ![](../../images/jellyfinjune/clients/tvos/streamyfin.jpg)Streamyfin
+<p class="client-summary">An open-source Jellyfin client with MPV playback and an optional server plugin. Recent release notes also describe beta music playback.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; no IAP section found.</span>
-<span><strong>Version checked:</strong> App Store 0.54.1, released 2026-06-02.</span>
+<span><strong>Price:</strong> Free.</span>
+<span><strong>Version checked:</strong> App Store 0.55.2, released 2026-10-09.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -385,22 +391,22 @@ Sources: [App Store](https://apps.apple.com/us/app/techdad-player/id6756520836)
 **Good fit:** You like the open-source Streamyfin ecosystem and server-side settings plugin.
 </div>
 <div markdown>
-**Watch outs:** The README says music is not currently supported; tvOS navigation was rough in the episode.
+**Watch outs:** Navigation was rough in the episode. The shared release notes do not specify every feature available on Apple TV.
 </div>
 </div>
 
 ??? info "Published codec details"
-    The project README says Streamyfin uses MPV via MPVKit and describes MPV as having wide format support. I did not find a tvOS-specific codec table.
+    The project documents MPV through MPVKit. The public listing and README do not give an Apple TV format table. The capabilities of MPV alone cannot establish which streams Streamyfin requests from Jellyfin.
 
 Sources: [App Store](https://apps.apple.com/us/app/streamyfin/id6593660679), [GitHub](https://github.com/streamyfin/streamyfin)
 {: .client-source-list }
 
-<h2 id="stingray" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/stingray.jpg" alt=""> Stingray</h2>
+### ![](../../images/jellyfinjune/clients/tvos/stingray.jpg)Stingray
 <p class="client-summary">Native Jellyfin client that advertises quality, audio, subtitle, and track controls. Public source code gives a partial Jellyfin streaming profile, so its codec picture is clearer than the App Store copy alone.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; optional Supporter IAP lists $1.49.</span>
-<span><strong>Version checked:</strong> App Store v1.3.0, released 2026-06-16.</span>
+<span><strong>Price:</strong> Free with an optional $1.49 supporter purchase.</span>
+<span><strong>Version checked:</strong> App Store 1.4.0, released 2026-09-23.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -413,17 +419,17 @@ Sources: [App Store](https://apps.apple.com/us/app/streamyfin/id6593660679), [Gi
 </div>
 
 ??? info "Published codec details"
-    App Store says the app can adjust quality, video tracks, audio tracks, and subtitles. Current public source requests HEVC/H.264 video in MP4, HEVC Main10, HDR10/HDR10Plus/DOVI range types, DOVI HEVC codec tags, and AAC/AC3/EAC3/ALAC/MP3 audio. The media model code explicitly treats AV1 as unsupported for bitrate purposes. Subtitles are selected through Jellyfin's encode subtitle method rather than a published direct subtitle format list.
+    The Jellyfin request profile lists HEVC and H.264 in MP4, AC3 and EAC3, with HDR10+ and Dolby Vision range flags depending on device capabilities. These flags describe what the app asks the server for. They do not establish which files or profiles will play directly.
 
-Sources: [App Store](https://apps.apple.com/us/app/stingray-streaming/id6756280505), [GitHub source](https://github.com/benjaminRoberts01375/Stingray/blob/main/Stingray/APIs/APINetwork.swift), [GitHub releases](https://github.com/benjaminRoberts01375/Stingray/releases)
+Sources: [App Store](https://apps.apple.com/us/app/stingray-streaming/id6756280505?platform=tv), [GitHub source](https://github.com/benjaminRoberts01375/Stingray/blob/main/Stingray/APIs/APINetwork.swift), [GitHub releases](https://github.com/benjaminRoberts01375/Stingray/releases)
 {: .client-source-list }
 
-<h2 id="oopsplayer" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/oopsplayer.jpg" alt=""> OopsPlayer</h2>
+### ![](../../images/jellyfinjune/clients/tvos/oopsplayer.jpg)OopsPlayer
 <p class="client-summary">Multi-source player covering local files, SMB/WebDAV, cloud, IPTV, Plex, Emby, and Jellyfin. It publishes useful format claims, but Jellyfin felt secondary in the episode and Pro gates several source/playback limits.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; OopsPlayer Pro IAPs list monthly $1.99, yearly $17.99, and lifetime $8.99.</span>
-<span><strong>Version checked:</strong> App Store 2.1.1, released 2026-06-25.</span>
+<span><strong>Price:</strong> Free download. Pro lists $1.99 monthly, $12.99 yearly or $24.99 lifetime.</span>
+<span><strong>Version checked:</strong> App Store 2.6.0, released 2026-12-08.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -436,17 +442,17 @@ Sources: [App Store](https://apps.apple.com/us/app/stingray-streaming/id67562805
 </div>
 
 ??? info "Published codec details"
-    App Store claims 4K, HDR, Dolby Vision, Blu-ray ISO/BDMV, MKV, MP4, MOV, AVI, FLV, WMV, and PiP. Current App Store release notes also mention FFmpeg 8.0, Dolby Vision Profile 5 color accuracy, TrueHD support, and smoother subtitle switching.
+    The Apple TV listing includes MKV, Dolby Vision, ASS/SSA and PGS. Release notes mention a Pro option for Profile 7. Shared Apple release notes also mention Profile 5 and TrueHD. Atmos updates include iOS-specific changes, so the exact Apple TV output remains unclear.
 
-Sources: [App Store](https://apps.apple.com/us/app/oopsplayer-media-player/id6758075545)
+Sources: [App Store](https://apps.apple.com/us/app/oopsplayer-media-player/id6758075545?platform=tv), [shared Apple listing](https://apps.apple.com/us/app/oopsplayer-media-player/id6758075545)
 {: .client-source-list }
 
-<h2 id="liquidfin" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/liquidfin.jpg" alt=""> LiquidFin</h2>
+### ![](../../images/jellyfinjune/clients/tvos/liquidfin.jpg)LiquidFin
 <p class="client-summary">Native Jellyfin app with broad library coverage across video, music, audiobooks, books, Live TV, Jellyseerr, and admin tools. The developer describes an AVPlayer-first path with FFmpeg remuxing for MKV and optional VLCKit, but no full codec table is published.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; Pro IAPs list monthly $1.99, yearly $9.99/$12.99, and lifetime $29.99/$39.99.</span>
-<span><strong>Version checked:</strong> App Store 1.1.2, released 2026-06-27.</span>
+<span><strong>Price:</strong> Free download. Pro lists $1.99 monthly, $9.99 or $12.99 yearly and $29.99 or $39.99 lifetime.</span>
+<span><strong>Version checked:</strong> App Store 1.1.8, released 2026-10-14.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -461,15 +467,15 @@ Sources: [App Store](https://apps.apple.com/us/app/oopsplayer-media-player/id675
 ??? info "Published codec details"
     App Store describes native playback but does not publish codec/container support. In the developer Reddit thread, LiquidFin is described as AVPlayer-first with on-device FFmpeg remuxing for non-supported formats such as MKV; the developer also says there is an option to use VLCKit but that path loses features such as Picture-in-Picture and HDR playback.
 
-Sources: [App Store](https://apps.apple.com/us/app/liquidfin/id6755673532), [developer Reddit thread](https://www.reddit.com/r/selfhosted/comments/1s3bpu4/built_a_native_jellyfin_client_for_apple/)
+Sources: [App Store](https://apps.apple.com/us/app/liquidfin/id6755673532?platform=tv), [developer Reddit thread](https://www.reddit.com/r/selfhosted/comments/1s3bpu4/built_a_native_jellyfin_client_for_apple/)
 {: .client-source-list }
 
-<h2 id="nostalgex" class="client-heading"><img class="client-logo" src="/images/jellyfinjune/clients/tvos/nostalgex.jpg" alt=""> Nostalgex</h2>
+### ![](../../images/jellyfinjune/clients/tvos/nostalgex.jpg)Nostalgex
 <p class="client-summary">Bonus Plex/Jellyfin channel-surfing app rather than a standard client replacement. It turns library items into EPG-style channels, so pricing/version matter but codec support is not the core purchase question.</p>
 
 <div class="client-facts" markdown>
-<span><strong>Price:</strong> Free download; no IAP section found.</span>
-<span><strong>Version checked:</strong> App Store 1.0.9, released 2026-06-25.</span>
+<span><strong>Price:</strong> Free with optional purchases from $4.99 to $12.99.</span>
+<span><strong>Version checked:</strong> App Store 1.0.35, released 2026-12-02.</span>
 </div>
 
 <div class="client-note-grid" markdown>
@@ -482,7 +488,7 @@ Sources: [App Store](https://apps.apple.com/us/app/liquidfin/id6755673532), [dev
 </div>
 
 ??? info "Published codec details"
-    App Store release notes mention fixed video playback for HEVC and MKV libraries on Plex and Jellyfin. Nostalgex focuses on EPG-style channel packages, mini guide overlay, collection channels, family-safe channels, and retro mode rather than publishing a full codec table.
+    The release history names Dolby Vision Profile 5 for Jellyfin. It also mentions testing AV1, HEVC and MKV libraries. Some files are remuxed or transcoded by the server, so these references do not establish direct playback.
 
-Sources: [App Store](https://apps.apple.com/us/app/nostalgex/id6762563534)
+Sources: [App Store](https://apps.apple.com/us/app/nostalgex/id6762563534?platform=tv)
 {: .client-source-list }

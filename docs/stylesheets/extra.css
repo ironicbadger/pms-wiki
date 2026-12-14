@@ -71,32 +71,20 @@ th, td {
     margin-top: 0;
 }
 
-/* Theme-aware app logos */
-.md-typeset .top10-logo-dark {
-    display: none;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .top10-logo-light {
-    display: none;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .top10-logo-dark {
-    display: block;
-}
-
 /* JellyfinJune client buyer guides */
-.md-typeset .client-heading {
+.md-typeset h3:has(> img) {
     align-items: center;
     display: flex;
     gap: 0.65rem;
     margin-top: 2.2rem;
 }
 
-.md-typeset .client-logo {
+.md-typeset h3 > img {
     border-radius: 0.55rem;
     flex: 0 0 auto;
     height: 2.4rem;
-    width: 2.4rem;
+    width: auto;
+    box-shadow: 0 0 0 1px var(--md-typeset-table-color);
 }
 
 .md-typeset .client-meta {
@@ -183,22 +171,22 @@ th, td {
 
 .md-typeset .codec-exact {
     background: rgba(0, 137, 123, 0.14);
-    color: #00897b;
+    color: #006458;
 }
 
 .md-typeset .codec-partial {
     background: rgba(2, 119, 189, 0.14);
-    color: #0277bd;
+    color: #00588d;
 }
 
 .md-typeset .codec-broad {
     background: rgba(245, 124, 0, 0.15);
-    color: #ef6c00;
+    color: #934000;
 }
 
 .md-typeset .codec-unknown {
     background: rgba(97, 97, 97, 0.16);
-    color: #616161;
+    color: #494949;
 }
 
 .md-typeset .type-native {
@@ -208,7 +196,7 @@ th, td {
 
 .md-typeset .type-aggregator {
     background: rgba(0, 121, 107, 0.13);
-    color: #00796b;
+    color: #006155;
 }
 
 .md-typeset .support-mark {
@@ -226,60 +214,56 @@ th, td {
 
 .md-typeset .support-yes {
     background: rgba(0, 137, 123, 0.14);
-    color: #00897b;
+    color: #006458;
 }
 
 .md-typeset .support-unclear {
     background: rgba(245, 124, 0, 0.15);
-    color: #ef6c00;
+    color: #934000;
 }
 
 .md-typeset .support-no {
     color: var(--md-default-fg-color--light);
 }
 
-.md-typeset table.client-capability-grid th:first-child,
-.md-typeset table.client-capability-grid td:first-child,
-.md-typeset #capability-grid + .md-typeset__scrollwrap table th:first-child,
-.md-typeset #capability-grid + .md-typeset__scrollwrap table td:first-child,
-.md-typeset #capability-grid + table th:first-child,
-.md-typeset #capability-grid + table td:first-child {
-    min-width: 11.75rem;
-    width: 12.5rem;
+/* Fit the playback matrix into a desktop article without squeezing labels. */
+.md-typeset .md-typeset__table table:has(.support-mark) :is(th, td) {
+    min-width: 0;
+    line-height: 1.35;
+    padding: .4rem .35rem;
+    vertical-align: middle;
 }
 
-.md-typeset #capability-grid + .md-typeset__scrollwrap table {
-    min-width: 58rem;
-}
-
-.md-typeset #video-and-hdr-signals + .md-typeset__scrollwrap table,
-.md-typeset #audio-and-subtitle-signals + .md-typeset__scrollwrap table {
-    min-width: 58rem;
-}
-
-.md-typeset #video-and-hdr-signals + .md-typeset__scrollwrap table th:not(:first-child),
-.md-typeset #video-and-hdr-signals + .md-typeset__scrollwrap table td:not(:first-child),
-.md-typeset #audio-and-subtitle-signals + .md-typeset__scrollwrap table th:not(:first-child),
-.md-typeset #audio-and-subtitle-signals + .md-typeset__scrollwrap table td:not(:first-child) {
-    text-align: center;
+.md-typeset .md-typeset__table table:has(.support-mark) th {
     white-space: nowrap;
 }
 
-.md-typeset #video-and-hdr-signals + .md-typeset__scrollwrap table th:first-child,
-.md-typeset #video-and-hdr-signals + .md-typeset__scrollwrap table td:first-child,
-.md-typeset #audio-and-subtitle-signals + .md-typeset__scrollwrap table th:first-child,
-.md-typeset #audio-and-subtitle-signals + .md-typeset__scrollwrap table td:first-child {
-    min-width: 10rem;
-    white-space: nowrap;
+.md-typeset #audio-and-subtitle-support ~ .md-typeset__scrollwrap table:has(.support-mark) th:nth-child(8) {
+    min-width: 7.5rem;
 }
 
-.md-typeset table.client-capability-grid td:first-child,
-.md-typeset table.client-capability-grid td:first-child a,
-.md-typeset #capability-grid + .md-typeset__scrollwrap table td:first-child,
-.md-typeset #capability-grid + .md-typeset__scrollwrap table td:first-child a,
-.md-typeset #capability-grid + table td:first-child,
-.md-typeset #capability-grid + table td:first-child a {
+/* Keep the client name visible as the comparison tables scroll. */
+.md-typeset .md-typeset__table table:has(.mini-client-logo, .support-mark) {
+    overflow: visible;
+}
+
+.md-typeset table:has(.mini-client-logo, .support-mark) :is(td, th):first-child {
+    background: var(--md-default-bg-color);
+    border-right: 1px solid var(--md-typeset-table-color);
+    left: 0;
+    position: sticky;
     white-space: nowrap;
+    z-index: 1;
+}
+
+@media (max-width: 32em) {
+    .md-typeset .client-facts > p {
+        grid-template-columns: 1fr;
+    }
+
+    .md-typeset table .mini-client-logo {
+        display: none;
+    }
 }
 
 .md-typeset .mini-client-logo {
@@ -288,7 +272,7 @@ th, td {
     height: 1.35rem;
     margin-right: 0.25rem;
     vertical-align: middle;
-    width: 1.35rem;
+    width: auto;
 }
 
 .md-typeset .client-note-grid {
@@ -364,4 +348,67 @@ th, td {
 
 [data-md-color-scheme="slate"] .md-typeset .support-no {
     color: rgba(255, 255, 255, 0.5);
+}
+
+/* The folder occupies the first quarter of the transparent PMS artwork.
+   Use the same image as a mask for the lettering only. */
+[data-md-color-scheme="slate"] .md-typeset p:has(> .pms-logo) {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+}
+
+[data-md-color-scheme="slate"] .md-typeset p:has(> .pms-logo)::after {
+    background: white;
+    clip-path: inset(0 0 0 24.5%);
+    content: "";
+    inset: 0;
+    mask: url("../images/assets/logo.png") center / contain no-repeat;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* Older articles also embed players outside .video-embed. */
+.md-typeset iframe {
+    max-width: 100%;
+}
+
+.md-typeset iframe[src*="youtube.com"][width] {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    width: min(100%, 740px);
+}
+
+@media (max-width: 40em) {
+    .md-typeset img[align] {
+        float: none;
+        margin: 1rem auto;
+    }
+}
+
+[data-md-color-scheme="default"] {
+    --md-primary-fg-color: #126bb5;
+    --md-typeset-a-color: #0964ae;
+    --md-accent-fg-color: #00695c;
+}
+
+.md-typeset h1 {
+    color: var(--md-default-fg-color);
+}
+
+.md-banner .md-typeset a {
+    color: #90caf9;
+}
+
+.md-banner .md-typeset a:is(:hover, :focus-visible) {
+    color: white;
+    text-decoration: underline;
+}
+
+[data-md-color-scheme="slate"] .md-header {
+    background-color: #b53e16;
+}
+
+[data-md-color-scheme="slate"] .md-typeset {
+    --md-typeset-a-color: #ff986f;
 }

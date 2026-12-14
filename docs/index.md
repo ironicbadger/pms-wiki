@@ -1,82 +1,78 @@
-# Welcome to Perfect Media Server!
-![logo](images/assets/logo.png)
+---
+description: Build your own Linux media server with open-source software. Start with an example build or follow the Proxmox walkthrough.
+---
 
-If you're looking to build a media server, then you've come to the right place! This site documents the many aspects of building a media server using Free and Open Source Software, wherever possible.
+# Build your own media server
 
-<p align="center">
-<iframe width="740" height="415" src="https://www.youtube.com/embed/Yt67zz9p0FU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</p>
+![Perfect Media Server](images/assets/logo.png){ .pms-logo width="420" }
+
+Perfect Media Server (PMS) is my guide to building a Linux server for your media, files and self-hosted apps. Start with [my example build](01-overview/alexs-example-builds.md) or jump straight to the [Proxmox walkthrough](03-installation/manual-install-proxmox.md).
 
 <div class="grid cards" markdown>
 
--   :material-folder-open:{ .lg .middle } - **An Overview of PMS**
+-   :material-folder-open:{ .lg .middle } **Getting started**
 
     ---
 
-    Learn what "a PMS" is and see [Alex's example PMS build](01-overview/alexs-example-builds.md). Discover how you can dive in and why you might want to build yourself a freedom-respecting NAS.
+    See what a home server can do and [check the FAQs](01-overview/faq.md) if you're moving from an existing NAS.
 
-    [:octicons-arrow-right-24: Getting started](01-overview/index.md)
+    [:octicons-arrow-right-24: Start with the overview](01-overview/index.md)
 
--   :octicons-mortar-board-24:{ .lg .middle } - **Tech Stack Explained**
-
-    ---
-
-    Explore the underlying open-source technologies PMS recommends such as [mergerfs](02-tech-stack/mergerfs.md), [SnapRAID](02-tech-stack/snapraid.md), [ZFS](02-tech-stack/zfs.md), [Proxmox](02-tech-stack/proxmox.md), [docker](02-tech-stack/docker.md), and [docker compose](02-tech-stack/docker-compose.md).
-
-    [:octicons-arrow-right-24: Explore the Tech Stack](02-tech-stack/os/index.md)
-
--   :fontawesome-solid-server:{ .lg .middle } - **Hardware Considerations**
+-   :octicons-mortar-board-24:{ .lg .middle } **Tech stack**
 
     ---
 
-    You won't get far without some hardware! Read reviews on [cases](06-hardware/cases.md), dial-in [remote access](04-day-two/remote-access/index.md), or how to burn in a new hard drive.
+    Learn how Linux, storage pools and containers work together to serve your media.
 
-    [:octicons-arrow-right-24: Learn More](06-hardware/intel-quicksync.md)
+    [:octicons-arrow-right-24: Explore the tech stack](02-tech-stack/index.md)
 
--   :material-floppy:{ .lg .middle } - **Installation Guides**
+-   :fontawesome-solid-server:{ .lg .middle } **Hardware**
 
     ---
 
-    Guides for installations on top of Ubuntu, Proxmox, and NixOS. After installation is finished, deploy our [top 10](04-day-two/top10apps.md) self-hosted app picks.
+    Compare [server cases](06-hardware/cases.md), [choose hard drives](06-hardware/hdd-purchase-methodology.md) and [test new disks](06-hardware/new-drive-burnin.md).
 
-    [:octicons-arrow-right-24: Begin Installation](03-installation/index.md)
+    [:octicons-arrow-right-24: Explore Intel Quick Sync](06-hardware/intel-quicksync.md)
+
+-   :material-floppy:{ .lg .middle } **Installation**
+
+    ---
+
+    Compare Proxmox, NixOS and Ubuntu, then follow the step-by-step installation guide for Proxmox.
+
+    [:octicons-arrow-right-24: Choose an operating system](03-installation/index.md)
 
 </div>
 
-<br />
+## Video introduction
+
+<div class="video-embed">
+  <iframe loading="lazy" width="740" height="415" src="https://www.youtube.com/embed/Yt67zz9p0FU" title="Perfect Media Server introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
 
 !!! info "Perfect Media Server - A History"
-    Perfect Media Server began life as a series of blog posts over at [blog.linuxserver.io](https://www.linuxserver.io/blog/tag:perfectmediaserver#blog_list):
+    Perfect Media Server began life as a series of blog posts over at [blog.linuxserver.io](https://www.linuxserver.io/blog/tag:perfectmediaserver):
 
-    - [Perfect Media Server (2016 Edition) - The Original Article](https://blog.linuxserver.io/2016/02/02/the-perfect-media-server-2016/)
-    - [Perfect Media Server (2017 Edition) - Extensive video guides](https://blog.linuxserver.io/2017/06/24/the-perfect-media-server-2017/)
-    - [Perfect Media Server (2019 Edition) - Boring is reliable + adding ZFS](https://blog.linuxserver.io/2019/07/16/perfect-media-server-2019/)
+    - [Perfect Media Server (2016 Edition) - The Original Article](https://www.linuxserver.io/blog/2016-02-02-the-perfect-media-server-2016)
+    - [Perfect Media Server (2017 Edition) - Extensive video guides](https://www.linuxserver.io/blog/2017-06-24-the-perfect-media-server-2017)
+    - [Perfect Media Server (2019 Edition) - Boring is reliable + adding ZFS](https://www.linuxserver.io/blog/2019-07-16-perfect-media-server-2019)
     - [Perfect Media Server (2020 Edition) - Launching perfectmediaserver.com](https://blog.ktz.me/the-perfect-media-server-2020-edition/)
 
 ## What is PMS? And what is this site for?
 
-Perfect Media Server (PMS) isn't so much a "you must do things this way" type of deal, it's more like a set of principles and guidelines to help you build a similar solution. The software discussed here has worked very well for many years now and can completely replace Unraid, TrueNAS, or a Synology based setup.
-
-By sharing the knowledge and thought patterns used to drive the decisions made here, you will leave armed with the ability to build your own DIY NAS, or as I like to call it, the Perfect Media Server.
-
-That said, there are detailed instructions scattered throughout the site on many aspects of setting one up from scratch. Good luck, and have fun!
+PMS is a set of principles you can adapt to your own hardware and needs. I explain what’s worked for me over the years and why I chose it, so you can decide which parts belong in your own build.
 
 !!! help "How to get help"
-
-    If you need any assistance with the content on this site then please head over to the Self-Hosted podcast [Discord server](https://discord.gg/Z5NfMB5jU8) where you can find me `@alexktz`.
-
-    Self-Hosted podcast Discord server invite URL - [https://discord.gg/Z5NfMB5jU8](https://discord.gg/Z5NfMB5jU8)
+    Join the [Self-Hosted podcast Discord server](https://discord.gg/Z5NfMB5jU8). You'll find me there as `@alexktz`.
 
 ## Community Contributions
 
-This site is a unique type of documentation resource. It's an open-source, collaborative repository of information, and having a wide and diverse pool of contributors is vital to making the site as useful to as many folks as possible.
-
-If you see a mistake, or think there's a hole in the content (why didn't you do it _this way_?), pull requests will be considered via GitHub. Use the icon in the top right if you'd like to correct something here or help improve the site.
+If you spot a mistake or want to fill a gap, use the pencil icon at the top of the page to propose a change on GitHub.
 
 ## Self-Hosted podcast
 
 Lastly, if you like this kind of thing, check out the [Self-Hosted](https://selfhosted.show) podcast over at [Jupiter Broadcasting](https://jupiterbroadcasting.com) hosted by Alex and [Chris Fisher](https://twitter.com/ChrisLAS).
 
-<iframe src="https://player.fireside.fm/v2/dUlrHQih+aGtGAbih?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="Self-Hosted podcast episode" src="https://player.fireside.fm/v2/dUlrHQih+aGtGAbih?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
 
 <script data-name="BMC-Widget" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="alexktz" data-description="Support me on Buy me a coffee!" data-color="#ff813f" data-position="Right" data-x_margin="18" data-y_margin="18"></script>

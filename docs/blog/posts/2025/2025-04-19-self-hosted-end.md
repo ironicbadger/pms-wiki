@@ -1,4 +1,5 @@
 ---
+description: Alex reflects on nearly six years of the Self-Hosted podcast as the show approaches its final episode.
 title: The end of Self-Hosted
 date: 2025-04-19
 authors: [ironicbadger]
@@ -15,4 +16,4 @@ Please write in and share your story with us for these final episodes. Your bigg
 
 Full details in the first 5 mins of episode 147 which aired on Friday April 18th.
 
-<iframe src="https://player.fireside.fm/v2/dUlrHQih+POdF7cfp?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="Self-Hosted finale podcast episode" src="https://player.fireside.fm/v2/dUlrHQih+POdF7cfp?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>

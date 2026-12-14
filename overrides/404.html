@@ -1,11 +1,11 @@
 {% extends "main.html" %}
 
-<!-- Content -->
 {% block content %}
-  <h1>404 - Not found</h1>
-  <br />
-  <p>If you're looking to build a media server, then you've come to the right place.</p>
-  <br />
-  <p>You will be redirected to the main <a href="https://perfectmediaserver.com">home page</a> automatically shortly.</p>
-  <meta http-equiv="refresh" content="5;url=https://perfectmediaserver.com" />
+  <h1>404 – Page not found</h1>
+  <p>This link may be out of date. Try searching for the topic or pick a starting point below.</p>
+  <ul>
+    <li><a href="{{ '' | url }}">Perfect Media Server home</a></li>
+    <li><a href="{{ '01-overview/' | url }}">Getting started</a></li>
+    <li><a href="{{ '03-installation/' | url }}">Installation guides</a></li>
+  </ul>
 {% endblock %}

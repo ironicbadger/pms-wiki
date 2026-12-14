@@ -1,10 +1,11 @@
 ---
-description: Take the blue pill and enter declarative server nirvana.
+description: Explore a declarative NixOS media server configuration with examples for users, packages, networking, ZFS and flakes.
 ---
 
 # NixOS
 
-![nixos](../images/logos/nixos-logo.png)
+![NixOS](../images/logos/nixos-light.svg#only-light){ width="540" }
+![NixOS](../images/logos/nixos-dark.svg#only-dark){ width="540" }
 
 NixOS is quite different from almost any other Linux distribution you've ever used. It is a Linux distribution built on top of the Nix[^1] package manager which uses a _declarative model_ for package and configuration management[^2].
 
@@ -121,7 +122,9 @@ So if the beautiful single-file simplicity isn't the future and Flakes are, then
 
 Remember how Nix is a package manager? Well, that means we can use Nix and a related tool called [Home Manager](https://github.com/nix-community/home-manager) to manage these configurations, declaratively, across multiple architectures and OSs. If you don't think that's cool, then you probably have your answer about whether NixOS is for you or not!
 
-``` nix title='Excerpt from <a href="https://github.com/ironicbadger/nix-testing/blob/main/flake.nix" target="_blank">github.com/ironicbadger/nix-testing/flake.nix</a> that shows configuring macOS alongside nixOS in the same file.'
+This excerpt from [my flake.nix](https://github.com/ironicbadger/nix-config/blob/main/flake.nix) shows how I configure macOS and NixOS in the same file.
+
+``` nix title="flake.nix"
 {
   darwinConfigurations = {
     personal-laptop = darwinSystem "aarch64-darwin" "slartibartfast" "alex";
@@ -134,6 +137,8 @@ Remember how Nix is a package manager? Well, that means we can use Nix and a rel
 };
 ```
 
+See the [flake example](../03-installation/nixos-flake.md) or [compare a setup without flakes](../03-installation/nixos-noflake.md).
+
 ## To Flake, or not to Flake?
 
 This is not an easy question to answer. If absolute dependency pinning and reproducibility at all costs is your goal then they are for you. Likewise if you're a software developer and your mind works in code - you'll likely love them.
@@ -143,7 +148,7 @@ However, for the rest of us mere mortals the learning curve for flake adoption i
 PMS has historically been based around the Debian / Ubuntu ecosystem for many years. In no small part this is due to the courage shown by Canonical to ship ZFS (Proxmox benefits from this too as they ship a modified Ubuntu kernel on top of a Debian base). But Nix gives us almost everything these distros do, and in such an amazingly simple package. The biggest downside? It's different. You will have to adjust your way of thinking. But once you do, there is little doubt that Nix - or at least fully declarative systems - are the only way to roll.
 
 [^1]: [GitHub - Nix, the purely functional package manager](https://github.com/NixOS/nix)
-[^2]: [Nixos.org - How Nix works](https://nixos.org/guides/how-nix-works.html)
+[^2]: [Nixos.org - How Nix works](https://nixos.org/guides/how-nix-works/)
 [^4]: [Nixos.org - Flakes](https://wiki.nixos.org/wiki/Flakes)
 [^5]: [discourse.nixos.org - Why are Flakes still experimental?](https://discourse.nixos.org/t/why-are-flakes-still-experimental/29317/11)
 [^6]: [GitHub - nixos/rfcs #136](https://github.com/NixOS/rfcs/pull/136)

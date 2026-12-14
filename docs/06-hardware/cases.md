@@ -1,3 +1,7 @@
+---
+description: Compare home server cases by drive capacity, size and real-world build experience, from compact Mini-ITX towers to rackmount systems.
+---
+
 [//]: #
 
 # Cases
@@ -39,7 +43,7 @@ This case was popular in the [unRAID compulsive design](https://www.google.com/s
 
 The above picture is my own personal build from when I lived in a tiny apartment in London and space was at a premium. The diminuitive size of this case made it perfect for apartment living. Sporting only 2 fans (1 120mm and 120/140mm) it was quiet and had a small, but sufficient, amount of airflow meaning that temps were never an issue.
 
-The build pictured made use of an [ASrock Rack C2750D4I](https://www.asrockrack.com/general/productdetail.asp?Model=C2750D4I#Specifications) board which sadly fell victim to the [C2000 Intel bug](http://forum.asrock.com/forum_posts.asp?TID=4376&title=intels-atom-c2000-chips-are-bricking-products) (of death). A shame really because that motherboard was a fantastic level of price to performance for a media server in those days (2016-2018).
+The build pictured made use of an [ASrock Rack C2750D4I](https://www.asrockrack.com/general/productdetail.asp?Model=C2750D4I#Specifications) board which sadly fell victim to the [C2000 Intel bug](https://www.servethehome.com/intel-atom-c2000-series-bug-quiet/) (of death). A shame really because that motherboard was a fantastic level of price to performance for a media server in those days (2016-2018).
 
 ---
 
@@ -61,7 +65,7 @@ The Fractal Define R5 is a classic example of "if it ain't broke, don't fix it".
 
 <figure markdown>
 ![alexs-uk-server](../images/hardware/cases/define-r5.jpg){: width=700 }
-<figcaption>This is Alex's old server from before he emigrated to the USA. It lives in the UK as his primary off-site <a href="../04-day-two/backups.md">backup</a> system.</figcaption>
+<figcaption markdown="span">Alex's old server lives in the UK and serves as his primary off-site [backup](../04-day-two/backups.md) system.</figcaption>
 </figure>
 
 * Motherboard Form Factor - Mini-ITX, mATX, ATX
@@ -107,7 +111,7 @@ While this chassis is larger than other offerings, I chose it for its generous n
 
 ## Silverstone CS380
 
-> Review contributed by [glennbrown](http://github.com/glennbrown)
+> Review contributed by [glennbrown](https://github.com/glennbrown)
 
 The Silverstone CS380 was released in 2016 and is a great option for a Perfect Media Server. The case offers eight 3.5" hot swap bays plus two additional 5.25" bays.
 
@@ -207,7 +211,7 @@ Many completed builds are available with pictures of different configurations on
 
 With the 2x supplied 120mm fans pushing flow across the drive cage and one exhaust fan (120mm) pushing flow out the rear, there is more than adequate cooling for all 8 drives. Even in an overheated (29 C) laundry closet, drive temperatures peak around 40 C. The fine mesh screens on the inlet and PSU vents prevent any notable internal buildup of dust after 9 months of operation.
 
-The above build features a [Supermicro X11SCL-IF](https://www.supermicro.com/en/products/motherboard/x11scl-if), [Intel Core i3-9100T](https://ark.intel.com/content/www/us/en/ark/products/134871/intel-core-i39100t-processor-6m-cache-up-to-3-70-ghz.html), and an [LSI SAS 9211-8i](https://docs.broadcom.com/doc/12353333) HBA using SATA breakout cables; powered by a [Corsair SF450](https://www.corsair.com/us/en/p/psu/cp-9020104-na/sf-series-sf450-450-watt-80-plus-gold-certified-high-performance-sfx-psu-cp-9020104-na). The location of the PSU (behind the 2.5" drive cage) makes for an adventure in cable management but is an otherwise great home office server.
+The above build features a [Supermicro X11SCL-IF](https://www.supermicro.com/en/products/motherboard/x11scl-if), [Intel Core i3-9100T](https://www.intel.com/content/www/us/en/products/sku/134871/intel-core-i39100t-processor-6m-cache-up-to-3-70-ghz/specifications.html), and an [LSI SAS 9211-8i](https://docs.broadcom.com/doc/12353333) HBA using SATA breakout cables; powered by a [Corsair SF450](https://www.corsair.com/us/en/p/psu/cp-9020104-na/sf-series-sf450-450-watt-80-plus-gold-certified-high-performance-sfx-psu-cp-9020104-na). The location of the PSU (behind the 2.5" drive cage) makes for an adventure in cable management but is an otherwise great home office server.
 
 ---
 
@@ -229,6 +233,6 @@ The Supermicro CSE-74x series chassis have been around for at least the last 15 
 * Dimensions - 17.8 x 7 x 25.5" / 452 x 178 x 647 mm (4U rack mount)
 * Pricing - New [$720](https://www.shopblt.com/item/supermicro-cse-743ac-1200b-sq-black-4u-tower-sc743ac/supmic_cse743ac1200bsq.html) -> [$590](https://www.connection.com/product/supermicro-chassis-4u-tower-eatx-8-3.5-sas-sata-hs-bays-865w-ps-black/cse-743tq-865b/8145984?cac=Result) depending on configuration as of Sept. 2023 - Used $350-650 (eBay) again, depending on configuration)
 
-Supermicro has been of some renown in the homelab space for many years, though often this is for their 24-48 bay shelves which commonly require modification in order to bring noise levels down to acceptable levels. In addition, many may mistakenly feel their only option for purchasing SMC's chassis are on the used market, however there are actually a number of suitable vendors. As one can tell from the pricing, there's potentially limited savings from buying at least this specific model used. SMC's [chassis model decoder](https://www.supermicro.com/products/Product_Naming_Convention/Naming_CSE.cfm) can help explain the naming scheme.
+Supermicro has been of some renown in the homelab space for many years, though often this is for their 24-48 bay shelves which commonly require modification in order to bring noise levels down to acceptable levels. In addition, many may mistakenly feel their only option for purchasing SMC's chassis are on the used market, however there are actually a number of suitable vendors. As one can tell from the pricing, there's potentially limited savings from buying at least this specific model used. SMC's [chassis model decoder](https://www.supermicro.com/en/products/Product_Naming_Convention/Naming_CSE.php) can help explain the naming scheme.
 
 As alluded to above, these chassis are extremely long-lived, infinitely customizable (with drop-in components from the manufacturer), and should typically be considered an investment. They can be used in either a tower or rackmounted configuration, and with SMC's '[Mobile Rack](https://www.supermicro.com/en/products/chassis?pro=filter%3Dfeature%26feature%3DMobile%20Rack)' units, take advantage of the 5.25" bays for up to 5 additional 3.5" drive bays (total of 13), or 12 x 2.5" bays. A more extensive detailing of my work with this specific chassis can be found on the [UnRAID forums](https://forums.unraid.net/topic/113032-the-next-generation-m12swa-threadripper-pro/).

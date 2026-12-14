@@ -1,8 +1,13 @@
+---
+description: Explore Proxmox Virtual Environment, its web interface and how it manages virtual machines, containers and storage on a home server.
+---
+
 # Proxmox
 
 Is Proxmox right for you? See _[which distro should I pick?](../03-installation/index.md#which-distro-should-i-pick)_.
 
-![proxmox](../images/logos/proxmox.svg)
+![Proxmox](../images/logos/proxmox-light.svg#only-light){ width="510" }
+![Proxmox](../images/logos/proxmox-dark.svg#only-dark){ width="510" }
 
 ## What is Proxmox?
 

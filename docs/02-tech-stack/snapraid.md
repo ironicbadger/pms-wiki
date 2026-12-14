@@ -1,10 +1,10 @@
 ---
-description: For most PMS deployments, your media will be spread across a handful of JBOD drives merged together with [mergerfs](mergerfs.md). Without SnapRAID if a drive were to fail, you'd instantly lose all data on the failed drive forever. With SnapRAID you're able to rebuild that failed drive using parity data from your last snapshot.
+description: Learn how SnapRAID uses scheduled parity snapshots to recover files after a drive failure and how it works alongside mergerfs.
 ---
 
 # SnapRAID
 
-[SnapRAID](https://www.snapraid.it/) provides us some basic protection against drive failures and pairs well with [mergerfs](mergerfs.md). Perhaps confusingly, you don't need one for the other to fuction.
+[SnapRAID](https://www.snapraid.it/) provides us some basic protection against drive failures and pairs well with [mergerfs](mergerfs.md). You can use either tool on its own.
 
 You can use mergerfs without SnapRAID. And you can use SnapRAID without mergerfs. mergerfs _merges_ multiple drives together for access under a single mountpoint. SnapRAID calculates parity to recover data if a drive fails. They work well together to replicate a similar type of "JBOD parity" system as unraid uses. The difference here being that unraid does the parity calculations in real-time (and therefore seriously hurts write performance) vs SnapRAID which does the calculations on a timed basis every _X_ time period.
 

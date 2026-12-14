@@ -1,7 +1,11 @@
+---
+description: Replay the Apple TV client testing livestream and find links to the Jellyfin apps and projects discussed on the show.
+---
+
 # Testing out Jellyfin clients for Apple TV
 
 <div class="video-embed">
-<iframe src="https://www.youtube.com/embed/YvlbTTlsk00" title="Testing out Jellyfin clients for Apple TV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe loading="lazy" src="https://www.youtube.com/embed/YvlbTTlsk00" title="Testing out Jellyfin clients for Apple TV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 These are the companion notes for the #JellyfinJune Apple TV client livestream on the KTZ Systems YouTube channel.

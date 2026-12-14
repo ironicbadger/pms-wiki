@@ -1,15 +1,13 @@
 ---
-description: Use of ZFS with PMS is entirely optional. However, it does have some pedigree in keeping data safe and provides features for remote replication that prove useful when backing up. This article will cover the basics of ZFS for use with PMS.
+description: Understand ZFS pools, vdevs, checksums and snapshots, and see how replication fits into a home media server backup plan.
 ---
 
 # ZFS
 
-Use of ZFS with PMS is entirely optional. However, it does have some pedigree in keeping data safe and provides features for remote replication that prove useful when backing up. This article will cover the basics of ZFS for use with PMS.
+ZFS combines a filesystem and a volume manager. I use it for data integrity, snapshots and replication to another server.
 
 !!! info
-    Use of ZFS with PMS is entirely optional.
-
-    See [combining ZFS with mergerfs](../05-advanced/combine-zfs-and-others.md) for full information on using ZFS alongside other filesystems thus avoiding "the hidden cost of ZFS"[^1].
+    ZFS is optional. You can also [combine ZFS with mergerfs](../05-advanced/combine-zfs-and-others.md) to use other filesystems alongside it and manage expansion costs[^1].
 
 ## What is ZFS?
 
@@ -22,7 +20,7 @@ Jim Salter wrote a [ZFS 101](https://arstechnica.com/information-technology/2020
 Simply put, ZFS is the gold standard for storing data. You must pay attention when creating a ZFS vdev due to the lack of flexibility on offer[^1]. This is [due to change](https://twitter.com/mahrens1/status/1338876011161690112?s=20) with the _eventual_ inclusion of RAIDZ expansion <s>but at the time of writing this feature is not available</s> which became available on 14 January 2025 with the release of version 2.3.0.
 
 <p align=center>
-<img src="/images/tech-stack/zfs-raidz-tweet.png">
+<img src="/images/tech-stack/zfs-raidz-tweet.png" alt="Matt Ahrens discussing RAIDZ expansion">
 </p>
 
 ## Why use ZFS for PMS?
@@ -68,7 +66,7 @@ Perhaps one day PMS will switch out to BTRFS but that day is a ways off yet - ZF
 ## Creating a storage pool
 
 !!! info
-    I originally wrote a [LinuxServer.io blog article on getting started with ZFS on Linux](https://blog.linuxserver.io/2019/05/14/getting-started-with-zfs-on-linux/).
+    I originally wrote a [LinuxServer.io blog article on getting started with ZFS on Linux](https://www.linuxserver.io/blog/2019-05-14-getting-started-with-zfs-on-linux).
 
 This article assumes you are using Ubuntu. We'll be creating a mirrored pair of drives for use with ZFS here. For a comparison of mirror and RAIDZ layouts, see [Jim Salter's ZFS benchmarks](https://arstechnica.com/gadgets/2020/05/zfs-versus-raid-eight-ironwolf-disks-two-filesystems-one-winner/).
 
@@ -188,8 +186,8 @@ One of the most compelling reasons to use ZFS is replication. We get more into t
 
 [^1]: [The Hidden Cost of ZFS for a Home NAS](https://louwrentius.com/the-hidden-cost-of-using-zfs-for-your-home-nas.html)
 [^2]: [Bonwick, Jeff (December 8, 2005) - "ZFS End-to-End Data Integrity"](https://en.wikipedia.org/wiki/ZFS#cite_note-endtoend-30)
-[^3]: [Checkums and Their Use in ZFS](https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Checksums.html)
-[^4]: [DKMS - Arch Wiki](https://wiki.archlinux.org/index.php/Dynamic_Kernel_Module_Support)
+[^3]: [Checksums and Their Use in ZFS](https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Data%20Storage/Checksums.html)
+[^4]: [DKMS - Arch Wiki](https://wiki.archlinux.org/title/Dynamic_Kernel_Module_Support)
 [^5]: [Linus Torvalds ZFS Mailing List Rant](https://www.realworldtech.com/forum/?threadid=189711&curpostid=189841)
 [^6]: [Changes/BtrfsByDefault](https://fedoraproject.org/wiki/Changes/BtrfsByDefault)
 [^7]: [Alignment Shift (ashift) - OpenZFS documentation](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Workload%20Tuning.html#alignment-shift-ashift)

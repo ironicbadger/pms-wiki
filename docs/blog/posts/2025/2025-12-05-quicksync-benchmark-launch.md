@@ -1,4 +1,5 @@
 ---
+description: Explore the QuickSync benchmarking site and compare community results when choosing hardware for a media server.
 title: Launching the QuickSync Benchmarking Site
 date: 2025-12-05
 authors: [ironicbadger]
@@ -29,7 +30,7 @@ Plex, Jellyfin, and Emby all benefit massively from QuickSync, but practical, co
 
 Here’s a quick tour of the site, data entry flow, and the reporting views:
 
-<iframe width="740" height="416" src="https://www.youtube.com/embed/NSpw-H2wwa0" title="QuickSync Benchmark walkthrough" frameborder="0" allowfullscreen></iframe>
+<iframe loading="lazy" width="740" height="416" src="https://www.youtube.com/embed/NSpw-H2wwa0" title="QuickSync Benchmark walkthrough" frameborder="0" allowfullscreen></iframe>
 
 ## How to help
 

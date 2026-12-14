@@ -1,3 +1,7 @@
+---
+description: Pool drives under one mount point with mergerfs on Debian or Proxmox. Learn how file placement works and how pooling differs from RAID.
+---
+
 # mergerfs
 
 The GitHub page describes mergerfs as "a featureful union filesystem ... geared towards simplifying storage and management of files across numerous commodity storage devices. It is similar to mhddfs, unionfs, and aufs".
@@ -5,7 +9,7 @@ The GitHub page describes mergerfs as "a featureful union filesystem ... geared 
 This amazing project is developed and maintained by Antonio SJ Musumeci (aka [@_trapexit](https://twitter.com/_trapexit)). Back in 2019 I got the chance to speak with Antonio for an episode of [_Extras_](https://extras.show/) by [Jupiter Broadcasting](https://www.jupiterbroadcasting.com/) - if you're interested in this technology who better to hear about it from than the developer himself?!
 
 <p align="center">
-<iframe src="https://player.fireside.fm/v2/WTrMvATU+NSbz5Jst?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="mergerfs podcast episode" src="https://player.fireside.fm/v2/WTrMvATU+NSbz5Jst?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
 </p>
 
 ## What is mergerfs?
@@ -71,7 +75,7 @@ Here are the key features of mergerfs that make it perfect for PMS:
     * Drives may contain data when mounted via Mergerfs
 * Simple configuration with one line in `/etc/fstab`
 
-For the home user the incremental addition of hard drives is a very important consideration. ZFS still lacks easy expandability and for most people, adding 4 or more drives at once is prohibitively expensive - see ["The hidden cost of ZFS"](http://louwrentius.com/the-hidden-cost-of-using-zfs-for-your-home-nas.html).
+For the home user the incremental addition of hard drives is a very important consideration. ZFS still lacks easy expandability and for most people, adding 4 or more drives at once is prohibitively expensive - see ["The hidden cost of ZFS"](https://louwrentius.com/the-hidden-cost-of-using-zfs-for-your-home-nas.html).
 
 Drives of a useful capacity cost upwards of $150 (x4 = $600). $600 is a chunk of change to plop down in one go just because you filled up your last drive - why not have a system that grows as your needs do?
 
@@ -168,5 +172,5 @@ As you can see we now have data spread across multiple filesystems or physical d
 As discussed in [create policies](#create-policies), the current upstream recommendation is `category.create=pfrd`. If you want strict path preservation, use a path preserving policy and create those paths on the drives where you want new data to land.
 
 [^1]: More information about `/etc/fstab` is detailed in the [manual installation](../03-installation/manual-install-ubuntu.md) section.
-[^2]: [What is Parity?](https://en.wikipedia.org/wiki/Standard_RAID_levels#Simplified_parity_example)
+[^2]: [What is Parity?](https://en.wikipedia.org/wiki/Standard_RAID_levels#RAID_5)
 [^3]: [trapexit/mergerfs docs](https://trapexit.github.io/mergerfs/latest/faq/why_isnt_it_working/#why-are-all-my-files-ending-up-on-1-filesystem)

@@ -1,10 +1,15 @@
+---
+description: Run your first Docker container with nginx and see how port mappings let several web servers share one host.
+---
+
 # Docker
 
-Back in 2016 when I wrote the [original](https://blog.linuxserver.io/2016/02/02/the-perfect-media-server-2016/) PMS article docker was fairly new. Fast forward 8(!) years and containerisation has cemented itself as a major force in the industry.
+Back in 2016 when I wrote the [original](https://www.linuxserver.io/blog/2016-02-02-the-perfect-media-server-2016) PMS article docker was fairly new. Fast forward 8(!) years and containerisation has cemented itself as a major force in the industry.
 
 For those looking to build a media server, containers offer a uniquely brilliant way to run applications. They divorce the running application from its data whilst making managing their persistent data and configuration simple.
 
-![docker-logo](../images/logos/docker-logo-horizontal.png)
+![Docker](../images/logos/docker-light.svg#only-light){ width="450" }
+![Docker](../images/logos/docker-dark.svg#only-dark){ width="450" }
 
 ## Why should I use containers?
 
@@ -29,11 +34,11 @@ A container is an application in a box. A few years ago, the Linux kernel added 
 
 What this means for users is that dependency and resource clashes are a thing of the past. Need two slightly different versions of Java for two applications? No problem!
 
-More than this, containers are more secure. They employ the principal of minimum viable permissions and unless you permit access into them, you are guaranteed by virtue of the kernel technology underneath that noone else can either.
+Each container runs in its own environment. When you set one up, decide which files, devices and ports it needs.
 
 ### My first container
 
-For example, nginx is a popular web server - in fact it is serving this website to your eyeballs and is running in a container! Web servers use ports to listen for traffic, commonly port 80 or 443.
+Let’s run nginx, a web server, in a container. This command maps port 80 on the host to port 80 in the container.
 
 ```
 docker run -p 80:80 nginx
@@ -66,14 +71,14 @@ docker-compose[^2] is a tool for defining and running multi-container Docker app
 
 ## Where do I get containers from?
 
-Docker were first to market and hijacked the root namespace when you execute a `docker run` command. As such, [Docker Hub](https://hub.docker.com/) is the primary source for containers but Docker Inc. has been struggling to monetize the technology from the very beginning and the [cracks](https://www.docker.com/blog/what-you-need-to-know-about-upcoming-docker-hub-rate-limiting/) are starting to show.
+Docker were first to market and hijacked the root namespace when you execute a `docker run` command. As such, [Docker Hub](https://hub.docker.com/) is the primary source for containers but Docker Inc. has been struggling to monetize the technology from the very beginning and the [cracks](https://docs.docker.com/docker-hub/usage/) are starting to show.
 
 Some other notable registries include, but are not limited to:
 
 * [Quay.io](https://quay.io/)
 * [GitHub Container Registry](https://github.com/features/packages)
 
-I might be biased due to my prior involvement with the project but [LinuxServer.io](https://linuxserver.io) make the largest collection of media server type containers on the internet. At the time of writing their containers have seen over 14 billion pulls and you can find a [full list of available LinuxServer.io apps](https://fleet.linuxserver.io/).
+I might be biased due to my prior involvement with the project but [LinuxServer.io](https://linuxserver.io) make the largest collection of media server type containers on the internet. At the time of writing their containers have seen over 14 billion pulls and you can find a [full list of available LinuxServer.io apps](https://www.linuxserver.io/our-images).
 
 ## How do I pick one container over another?
 
@@ -81,7 +86,7 @@ It's a common question I see, and a valid one.
 
 <div class="reddit-embed" data-embed-media="www.redditmedia.com" data-embed-parent="false" data-embed-live="false" data-embed-uuid="ab15371c-d825-4747-ab1b-1451c2d8b65e" data-embed-created="2020-12-28T01:30:18.316Z"><a href="https://www.reddit.com/r/selfhosted/comments/kece3p/intels_quick_sync_is_a_total_game_changer_im_a/gg4oerh/">Comment</a> from discussion <a href="https://www.reddit.com/r/selfhosted/comments/kece3p/intels_quick_sync_is_a_total_game_changer_im_a/">Intel&#x27;s Quick Sync is a total game changer - I&#x27;m a little late to the party but here&#x27;s a post on how I set it up with Proxmox, Plex and Blue Iris using Intel GVT-g (virtual GPUs)</a>.</div><script async src="https://www.redditstatic.com/comment-embed.js"></script>
 
-The first place I always check is LinuxServer's [Fleet](https://fleet.linuxserver.io/) list of images - if an LSIO image exists, job done. I'll always pick LSIO images first because of:
+The first place I always check is LinuxServer's [Fleet](https://www.linuxserver.io/our-images) list of images - if an LSIO image exists, job done. I'll always pick LSIO images first because of:
 
 * Easy user mappings via `PGID` and `PUID`
 * Regular security and application updates

@@ -1,4 +1,8 @@
 site_name: Perfect Media Server
+site_description: Build a Linux media server with open-source tools. Compare hardware, plan storage and follow the Proxmox installation guide.
+validation:
+  links:
+    anchors: warn
 site_url: https://perfectmediaserver.com
 repo_url: https://github.com/IronicBadger/pms-wiki
 repo_name: ironicbadger/pms-wiki
@@ -30,21 +34,26 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   font:
-    code: Jet Brains Mono
+    code: JetBrains Mono
   features:
     - navigation.instant
     - navigation.instant.prefetch
     - navigation.sections # prevents collapsible sections
     - navigation.indexes # section index pages
-    - -navigation.feedback
-    #- navigation.expand #expands sections by default
-    #- navigation.tabs # section tabs along the top
+    - navigation.top
+    - navigation.instant.progress
+    - navigation.footer
     - toc.follow
     - toc.integrate # moves toc to the left
     - content.code.copy
-  # insiders only
+    - content.action.edit
+    - search.highlight
+    - search.share
+    - announce.dismiss
     - navigation.path # breadcrumbs at the top of each page
     - search.suggest
+hooks:
+  - tools/search_metadata.py
 plugins:
   - blog:
       categories: false
@@ -64,7 +73,7 @@ plugins:
 markdown_extensions:
   - admonition # enables coloured blocks mid article
   - attr_list # improves image handling
-  - md_in_html # grids (insiders)
+  - md_in_html # grids
   - pymdownx.details # enables collapsible admonitions
   - footnotes
   - toc:
@@ -86,7 +95,7 @@ markdown_extensions:
   - pymdownx.tilde
 copyright: 2020 - 2026 &copy; Alex Kretzschmar - This work is licensed under CC BY-NC-SA 4.0
 extra_css:
-  - stylesheets/extra.css?v=20260627-3
+  - stylesheets/extra.css?v=20261214-4
 extra:
   analytics:
     provider: plausible
@@ -110,7 +119,6 @@ nav:
   - News and Updates: blog/index.md
   - JellyfinJune:
     - 'jellyfinjune/index.md'
-    - Overview and Playlist: 'https://perfectmediaserver.com/jellyfinjune/'
     - Clients:
       - tvOS buyer's guide: 'jellyfinjune/clients/tvos.md'
     - Episode Notes:
@@ -127,9 +135,8 @@ nav:
     #- NAS Software Comparison: '01-overview/nas-software-comparison.md'
     - FAQs: '01-overview/faq.md'
   - 2. Tech Stack Explained:
-    - '02-tech-stack/os/index.md'
-    #- Operating Systems:
-    #- Linux: '02-tech-stack/os/index.md'
+    - '02-tech-stack/index.md'
+    - Linux: '02-tech-stack/os/linux.md'
     - Proxmox: '02-tech-stack/proxmox.md'
     - NixOS: '02-tech-stack/nixos.md'
     - Data and Storage:
@@ -137,9 +144,9 @@ nav:
       - SnapRAID: '02-tech-stack/snapraid.md'
       - ZFS: '02-tech-stack/zfs.md'
     - Containers:
-      - docker: '02-tech-stack/docker.md'
-      - docker compose: '02-tech-stack/docker-compose.md'
-      - podman: '02-tech-stack/podman.md'
+      - Docker: '02-tech-stack/docker.md'
+      - Docker Compose: '02-tech-stack/docker-compose.md'
+      - Podman: '02-tech-stack/podman.md'
   - 3. Installation:
     - '03-installation/index.md'
     - Manual install on Proxmox: '03-installation/manual-install-proxmox.md'

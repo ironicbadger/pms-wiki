@@ -1,3 +1,7 @@
+---
+description: Compare Podman’s daemonless and rootless approach with Docker for running containers on a home server.
+---
+
 # What about podman?
 
 [Podman](https://podman.io) is a daemonless container engine for your Linux system. The project claims that `alias docker=podman` is the hardest part of switching but in my testing podman still has a way to go to match docker in a few areas.
@@ -6,7 +10,7 @@ The first is that rootless containers don't really solve a problem real people h
 
 <p align="center">
 <figure markdown>
-<iframe src="https://player.fireside.fm/v2/dUlrHQih+fp1aR6Lw?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
+<iframe loading="lazy" title="Podman podcast episode" src="https://player.fireside.fm/v2/dUlrHQih+fp1aR6Lw?theme=dark" width="740" height="200" frameborder="0" scrolling="no"></iframe>
 <figcaption>In March 2023, we released a podcast episode on this exact topic. Check it out for a more in-depth discussion.</figcaption>
 </figure>
 </p>
