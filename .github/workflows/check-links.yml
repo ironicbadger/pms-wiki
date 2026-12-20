@@ -23,6 +23,9 @@ jobs:
           # Check all markdown files
           # YouTube playlist iframes render in browsers, but lychee follows
           # the iframe HTML and can fail on YouTube's internal assets.
+          # Intel retired ark.intel.com, so that exclusion no longer matches
+          # anything: spec pages now live under www.intel.com, which answers
+          # automated clients with 403 like the other vendor sites below.
           args: >
             --verbose
             --no-progress
@@ -47,7 +50,7 @@ jobs:
             --exclude "reddit.com"
             --exclude "www.reddit.com"
             --exclude "arstechnica.com"
-            --exclude "ark.intel.com"
+            --exclude "intel.com"
             --exclude "connection.com"
             --exclude "corsair.com"
             --exclude "ebay.com"
