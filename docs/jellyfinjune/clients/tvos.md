@@ -492,3 +492,14 @@ Sources: [App Store](https://apps.apple.com/us/app/liquidfin/id6755673532?platfo
 
 Sources: [App Store](https://apps.apple.com/us/app/nostalgex/id6762563534?platform=tv)
 {: .client-source-list }
+
+### Chromareel
+
+Chromareel is a Jellyfin-focused client for Apple TV and iPhone. Its developer describes a streaming-style library and says the Apple TV app is free.
+
+The developer reports AVKit playback of 4K HDR10, Dolby Vision and Atmos (EAC3) when the file permits direct play; other files may be transcoded by the server. They report no TrueHD or DTS passthrough on tvOS. These claims have not been playback-tested here.
+
+This client is not yet included in the comparison matrices above.
+
+Sources: [App Store](https://apps.apple.com/us/app/chromareel/id6837356606), [developer's issue](https://github.com/ironicbadger/pms-wiki/issues/178)
+{: .client-source-list }
